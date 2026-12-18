@@ -33,7 +33,7 @@ function PacmanLoader({
   const wrapper: React.CSSProperties = {
     display: "inherit",
     position: "relative",
-    fontSize: 0,
+    fontSize: ["em", "ex", "ch"].includes(unit) ? undefined : 0,
     height: `${value * 2}${unit}`,
     width: `${value * 2}${unit}`,
     ...cssOverride,
