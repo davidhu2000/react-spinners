@@ -31,8 +31,7 @@ function BounceLoader({
       opacity: 0.6,
       top: 0,
       left: 0,
-      animationFillMode: "both",
-      animation: `${bounce} ${2.1 / speedMultiplier}s ${animationTiming} infinite ease-in-out`,
+      animation: `${bounce} ${2.1 / speedMultiplier}s ${animationTiming} infinite ease-in-out both`,
     };
   };
 

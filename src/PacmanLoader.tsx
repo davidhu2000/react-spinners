@@ -46,7 +46,9 @@ function PacmanLoader({
     "ball"
   );
 
-  const ballStyle = (i: number): React.CSSProperties => {
+  const ballDuration = 1 / speedMultiplier;
+  const ballStyle = (index: number): React.CSSProperties => {
+    const delay = (-index * ballDuration) / 4;
     return {
       width: `${value / 3}${unit}`,
       height: `${value / 3}${unit}`,
@@ -57,7 +59,7 @@ function PacmanLoader({
       position: "absolute",
       top: `${value}${unit}`,
       left: `${value * 4}${unit}`,
-      animation: `${ball} ${1 / speedMultiplier}s ${i * 0.25}s infinite linear`,
+      animation: `${ball} ${ballDuration}s ${delay}s infinite linear`,
       animationFillMode: "both",
     };
   };
@@ -92,10 +94,10 @@ function PacmanLoader({
     <span style={wrapper} {...additionalprops}>
       <span style={pac} />
       <span style={man} />
+      <span style={ballStyle(0)} />
+      <span style={ballStyle(1)} />
       <span style={ballStyle(2)} />
       <span style={ballStyle(3)} />
-      <span style={ballStyle(4)} />
-      <span style={ballStyle(5)} />
     </span>
   );
 }
