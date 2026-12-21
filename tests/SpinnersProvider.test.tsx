@@ -10,9 +10,9 @@ function keyframeNames(style: HTMLStyleElement) {
   return Array.from(style.sheet!.cssRules, (rule) => (rule as CSSKeyframesRule).name);
 }
 
-function spinner(nonce: string) {
+function spinner(nonce?: string, container?: HTMLElement | ShadowRoot) {
   return (
-    <SpinnersProvider nonce={nonce}>
+    <SpinnersProvider nonce={nonce} container={container}>
       <MoonLoader />
     </SpinnersProvider>
   );
@@ -64,4 +64,36 @@ it("keeps providers independent even when they use the same loader", () => {
   const remaining = document.head.querySelectorAll("style");
   expect(remaining).toHaveLength(1);
   expect(remaining[0].nonce).toBe("second");
+});
+
+it("registers the loader's keyframes inside its shadow root", ({ onTestFinished }) => {
+  const host = document.body.appendChild(document.createElement("div"));
+  onTestFinished(() => host.remove());
+  const shadow = host.attachShadow({ mode: "open" });
+  const { unmount } = render(spinner(undefined, shadow), { container: shadow });
+
+  const name = shadow.querySelector("span")!.style.animationName;
+  const styles = shadow.querySelectorAll("style");
+  expect(styles).toHaveLength(1);
+  expect(keyframeNames(styles[0])).toContain(name);
+  expect(document.head.querySelector("style")).toBeNull();
+
+  unmount();
+  expect(shadow.querySelector("style")).toBeNull();
+});
+
+it("moves the stylesheet to a custom element and preserves the nonce", ({ onTestFinished }) => {
+  const target = document.body.appendChild(document.createElement("div"));
+  onTestFinished(() => target.remove());
+  const { rerender, unmount } = render(spinner("page"));
+  const names = keyframeNames(document.head.querySelector("style")!);
+
+  rerender(spinner("page", target));
+  expect(document.head.querySelector("style")).toBeNull();
+  const style = target.querySelector("style")!;
+  expect(style.nonce).toBe("page");
+  expect(keyframeNames(style)).toEqual(names);
+
+  unmount();
+  expect(target.querySelector("style")).toBeNull();
 });
