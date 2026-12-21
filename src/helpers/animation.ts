@@ -4,13 +4,14 @@ export function keyframes(loaderName: string, frames: string, suffix: string) {
 
 export type Animation = ReturnType<typeof keyframes>;
 
-export function createAnimationSheet() {
+export function createAnimationSheet(nonce?: string) {
   const currentFrames = new Map<string, string>();
   let element: HTMLStyleElement | undefined;
 
   function insert({ name, frames }: Animation) {
     if (!element || !document.head.contains(element)) {
       element = document.createElement("style");
+      if (nonce) element.nonce = nonce;
       document.head.appendChild(element);
       currentFrames.clear();
     }
@@ -31,5 +32,5 @@ export function createAnimationSheet() {
     currentFrames.set(name, frames);
   }
 
-  return { insert };
+  return { insert, remove: () => element?.remove() };
 }
