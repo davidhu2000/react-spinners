@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
-const pulse = createAnimation(
+const pulse = keyframes(
   "PulseLoader",
   "0% {transform: scale(1); opacity: 1} 45% {transform: scale(0.1); opacity: 0.7} 80% {transform: scale(1); opacity: 1}",
   "pulse"
@@ -21,6 +22,8 @@ function PulseLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
+  useAnimations(loading, pulse);
+
   const wrapper: React.CSSProperties = {
     display: "inherit",
     ...cssOverride,
@@ -34,7 +37,7 @@ function PulseLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       display: "inline-block",
-      animation: `${pulse} ${0.75 / speedMultiplier}s ${
+      animation: `${pulse.name} ${0.75 / speedMultiplier}s ${
         (i * 0.12) / speedMultiplier
       }s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
       animationFillMode: "both",

@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
-const climbingBox = createAnimation(
+const climbingBox = keyframes(
   "ClimbingBoxLoader",
   `0% {transform:translate(0, -1em) rotate(-45deg)}
   5% {transform:translate(0, -1em) rotate(-50deg)}
@@ -30,6 +31,8 @@ function ClimbingBoxLoader({
   size = 15,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, climbingBox);
+
   const container: React.CSSProperties = {
     display: "inherit",
     position: "relative",
@@ -60,7 +63,7 @@ function ClimbingBoxLoader({
     border: `0.25em solid ${color}`,
     transform: "translate(0, -1em) rotate(-45deg)",
     animationFillMode: "both",
-    animation: `${climbingBox} ${2.5 / speedMultiplier}s infinite cubic-bezier(0.79, 0, 0.47, 0.97)`,
+    animation: `${climbingBox.name} ${2.5 / speedMultiplier}s infinite cubic-bezier(0.79, 0, 0.47, 0.97)`,
   };
 
   const hill: React.CSSProperties = {

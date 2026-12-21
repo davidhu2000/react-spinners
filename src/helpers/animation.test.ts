@@ -1,7 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createAnimation } from "./animation";
+import { createAnimationSheet, keyframes } from "./animation";
 
-describe("createAnimation", () => {
+describe("animation stylesheet", () => {
+  const animations = createAnimationSheet();
+
+  function createAnimation(loader: string, frames: string, suffix: string) {
+    const animation = keyframes(loader, frames, suffix);
+    animations.insert(animation);
+    return animation.name;
+  }
+
   beforeEach(() => {
     document.head.replaceChildren();
   });

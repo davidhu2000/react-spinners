@@ -4,15 +4,16 @@ import * as React from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
-const right = createAnimation(
+const right = keyframes(
   "RingLoader",
   "0% {transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg)} 100% {transform: rotateX(180deg) rotateY(360deg) rotateZ(360deg)}",
   "right"
 );
 
-const left = createAnimation(
+const left = keyframes(
   "RingLoader",
   "0% {transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg)} 100% {transform: rotateX(360deg) rotateY(180deg) rotateZ(360deg)}",
   "left"
@@ -26,6 +27,8 @@ function RingLoader({
   size = 60,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, right, left);
+
   const { value, unit } = parseLengthAndUnit(size);
 
   const wrapper: React.CSSProperties = {
@@ -48,7 +51,7 @@ function RingLoader({
       borderRadius: "100%",
       animationFillMode: "forwards",
       perspective: "800px",
-      animation: `${i === 1 ? right : left} ${2 / speedMultiplier}s 0s infinite linear`,
+      animation: `${i === 1 ? right.name : left.name} ${2 / speedMultiplier}s 0s infinite linear`,
     };
   };
 

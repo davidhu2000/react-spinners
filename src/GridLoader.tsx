@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
-const grid = createAnimation(
+const grid = keyframes(
   "GridLoader",
   "0% {transform: scale(1)} 50% {transform: scale(0.5); opacity: 0.7} 100% {transform: scale(1); opacity: 1}",
   "grid"
@@ -23,6 +24,8 @@ function GridLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
+  useAnimations(loading, grid);
+
   const sizeWithUnit = parseLengthAndUnit(size);
   const marginWithUnit = parseLengthAndUnit(margin);
 
@@ -45,7 +48,7 @@ function GridLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       animationFillMode: "both",
-      animation: `${grid} ${(rand / 100 + 0.6) / speedMultiplier}s ${rand / 100 - 0.2}s infinite ease`,
+      animation: `${grid.name} ${(rand / 100 + 0.6) / speedMultiplier}s ${rand / 100 - 0.2}s infinite ease`,
     };
   };
 

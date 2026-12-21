@@ -4,11 +4,12 @@ import * as React from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
 const puff = [
-  createAnimation("PuffLoader", "0% {transform: scale(0)} 100% {transform: scale(1.0)}", "puff-1"),
-  createAnimation("PuffLoader", "0% {opacity: 1} 100% {opacity: 0}", "puff-2"),
+  keyframes("PuffLoader", "0% {transform: scale(0)} 100% {transform: scale(1.0)}", "puff-1"),
+  keyframes("PuffLoader", "0% {opacity: 1} 100% {opacity: 0}", "puff-2"),
 ];
 
 function PuffLoader({
@@ -19,6 +20,8 @@ function PuffLoader({
   size = 60,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, ...puff);
+
   const wrapper: React.CSSProperties = {
     display: "inherit",
     position: "relative",
@@ -38,7 +41,7 @@ function PuffLoader({
       top: "0",
       left: "0",
       animationFillMode: "both",
-      animation: `${puff[0]}, ${puff[1]}`,
+      animation: `${puff[0].name}, ${puff[1].name}`,
       animationDuration: `${2 / speedMultiplier}s`,
       animationIterationCount: "infinite",
       animationTimingFunction:

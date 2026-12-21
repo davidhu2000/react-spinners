@@ -2,7 +2,8 @@
 
 import * as React from "react";
 
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 import { LoaderSizeProps } from "./helpers/props";
 import { cssValue } from "./helpers/unitConverter";
 
@@ -18,7 +19,7 @@ const paths = [
 ];
 
 const slides = paths.map((path, index) =>
-  createAnimation(
+  keyframes(
     "SlidingSquaresLoader",
     path
       .map(
@@ -38,6 +39,8 @@ function SlidingSquaresLoader({
   size = 80,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, ...slides);
+
   if (!loading) {
     return null;
   }
@@ -64,10 +67,10 @@ function SlidingSquaresLoader({
     <span style={wrapper} {...additionalprops}>
       {slides.map((slide) => (
         <span
-          key={slide}
+          key={slide.name}
           style={{
             ...square,
-            animation: `${slide} ${2.4 / speedMultiplier}s ease-in-out infinite`,
+            animation: `${slide.name} ${2.4 / speedMultiplier}s ease-in-out infinite`,
           }}
         />
       ))}
