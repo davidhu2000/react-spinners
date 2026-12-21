@@ -24,6 +24,7 @@ const defaults: Record<string, Record<string, number>> = {
   RotateLoader: { size: 15, margin: 2 },
   ScaleLoader: { height: 35, width: 4, radius: 2, margin: 2 },
   SkewLoader: { size: 20 },
+  SlidingSquaresLoader: { size: 80 },
   SquareLoader: { size: 50 },
   SyncLoader: { size: 15, margin: 2 },
 };

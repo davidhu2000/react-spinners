@@ -178,4 +178,5 @@ The table below has the default values for each loader.
 |        RiseLoader | `15` |        |       |        |  `2`   |
 |      RotateLoader | `15` |        |       |        |  `2`   |
 |       ScaleLoader |      |  `35`  |  `4`  |  `2`   |  `2`   |
+| SlidingSquaresLoader | `80` |        |       |        |        |
 |        SyncLoader | `15` |        |       |        |  `2`   |
