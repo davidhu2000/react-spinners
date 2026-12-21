@@ -1,58 +1,22 @@
-import { parseLengthAndUnit, cssValue } from "./unitConverter";
+import { describe, expect, it, vi } from "vitest";
+import { cssValue, parseLengthAndUnit } from "./unitConverter";
 
-describe("unitConverter", () => {
-  describe("parseLengthAndUnit", () => {
-    const spy = jest.spyOn(console, "warn").mockImplementation();
-    const output = {
-      value: 12,
-      unit: "px",
-    };
-
-    it("is a function", () => {
-      expect(typeof parseLengthAndUnit).toEqual("function");
-    });
-
-    it("takes a number as the input and append px to the value", () => {
-      expect(parseLengthAndUnit(12)).toEqual(output);
-      expect(spy).not.toHaveBeenCalled();
-    });
-
-    it("take a string with valid integer css unit and return an object with value and unit", () => {
-      expect(parseLengthAndUnit("12px")).toEqual(output);
-      expect(spy).not.toHaveBeenCalled();
-    });
-
-    it("take a string with valid css float unit and return an object with value and unit", () => {
-      const output = {
-        value: 12.5,
-        unit: "px",
-      };
-      expect(parseLengthAndUnit("12.5px")).toEqual(output);
-      expect(spy).not.toHaveBeenCalled();
-    });
-
-    it("takes an invalid css unit and default the value to px", () => {
-      expect(parseLengthAndUnit("12fd")).toEqual(output);
-      expect(spy).toHaveBeenCalled();
-    });
+describe("CSS lengths", () => {
+  it.each([
+    [12, 12, "px"],
+    ["12px", 12, "px"],
+    ["12.5em", 12.5, "em"],
+    ["50%", 50, "%"],
+  ] as const)("parses and formats %s without a warning", (input, value, unit) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(parseLengthAndUnit(input)).toEqual({ value, unit });
+    expect(cssValue(input)).toBe(`${value}${unit}`);
+    expect(warn).not.toHaveBeenCalled();
   });
 
-  describe("cssValue", () => {
-    it("is a function", () => {
-      expect(typeof cssValue).toEqual("function");
-    });
-
-    it("takes a number as the input and append px to the value", () => {
-      expect(cssValue(12)).toEqual("12px");
-    });
-
-    it("takes a string with valid css unit as the input and return the value", () => {
-      expect(cssValue("12%")).toEqual("12%");
-      expect(cssValue("12em")).toEqual("12em");
-    });
-
-    it("takes a string with invalid css unit as the input and default to px", () => {
-      expect(cssValue("12qw")).toEqual("12px");
-    });
+  it.each(["12", "12fd"])("warns and falls back to pixels for %s", (input) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(cssValue(input)).toBe("12px");
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(input));
   });
 });

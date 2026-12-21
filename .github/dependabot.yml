@@ -21,7 +21,7 @@ updates:
       storybook:
         patterns: ["@storybook/*", "storybook", "storybook-dark-mode"]
       testing:
-        patterns: ["@testing-library/*", "jest*", "ts-jest"]
+        patterns: ["@testing-library/*", "vitest", "@vitest/*", "jsdom"]
       eslint:
         patterns: ["eslint*", "@typescript-eslint/*"]
       vite:

@@ -1,16 +1,13 @@
-/**
- * @jest-environment node
- */
+// @vitest-environment node
 
-import { createAnimation } from "./animation";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, it } from "vitest";
+import * as Loaders from "../index";
 
-describe("animation", () => {
-  it("should not throw an error on server side", () => {
-    const name = createAnimation(
-      "TestLoader",
-      "0% {left: -35%;right: 100%} 60% {left: 100%;right: -90%} 100% {left: 100%;right: -90%}",
-      "my-suffix"
-    );
-    expect(name).toEqual("react-spinners-TestLoader-my-suffix");
-  });
-});
+it.each(Object.entries(Loaders))(
+  "renders %s with animation names on the server",
+  (name, Loader) => {
+    expect(renderToStaticMarkup(createElement(Loader))).toContain(`react-spinners-${name}-`);
+  }
+);
