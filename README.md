@@ -141,6 +141,25 @@ Loaders inside the provider share a stylesheet with that nonce. Loaders outside 
 
 This covers animation keyframes only. Your CSP's `style-src-attr` directive still applies to inline style attributes in server-rendered HTML.
 
+### Shadow DOM
+
+When rendering inside a shadow root, pass that root to `SpinnersProvider` so the browser can find the animation keyframes in the same tree.
+
+```tsx
+import { createRoot } from "react-dom/client";
+import { MoonLoader, SpinnersProvider } from "react-spinners";
+
+const host = document.getElementById("spinner-host")!;
+const shadowRoot = host.attachShadow({ mode: "open" });
+createRoot(shadowRoot).render(
+  <SpinnersProvider container={shadowRoot}>
+    <MoonLoader />
+  </SpinnersProvider>
+);
+```
+
+`container` controls where the stylesheet is inserted. It accepts a `ShadowRoot` or `HTMLElement` and defaults to `document.head`. You can also pass `nonce` if your CSP requires it.
+
 ## Available Loaders, PropTypes, and Default Values
 
 Common default props for all loaders:

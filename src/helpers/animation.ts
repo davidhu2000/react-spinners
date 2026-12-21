@@ -4,15 +4,16 @@ export function keyframes(loaderName: string, frames: string, suffix: string) {
 
 export type Animation = ReturnType<typeof keyframes>;
 
-export function createAnimationSheet(nonce?: string) {
+export function createAnimationSheet(nonce?: string, container?: HTMLElement | ShadowRoot) {
   const currentFrames = new Map<string, string>();
   let element: HTMLStyleElement | undefined;
 
   function insert({ name, frames }: Animation) {
-    if (!element || !document.head.contains(element)) {
-      element = document.createElement("style");
+    const target = container ?? document.head;
+    if (!element || !target.contains(element)) {
+      element = target.ownerDocument.createElement("style");
       if (nonce) element.nonce = nonce;
-      document.head.appendChild(element);
+      target.appendChild(element);
       currentFrames.clear();
     }
 

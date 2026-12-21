@@ -10,13 +10,15 @@ const useStyleEffect =
   (typeof window === "undefined" ? React.useEffect : React.useLayoutEffect);
 
 export function SpinnersProvider({
+  container,
   nonce,
   children,
 }: {
-  nonce: string;
+  container?: HTMLElement | ShadowRoot;
+  nonce?: string;
   children: React.ReactNode;
 }) {
-  const sheet = React.useMemo(() => createAnimationSheet(nonce), [nonce]);
+  const sheet = React.useMemo(() => createAnimationSheet(nonce, container), [nonce, container]);
   useStyleEffect(() => sheet.remove, [sheet]);
   return <SheetContext.Provider value={sheet}>{children}</SheetContext.Provider>;
 }
