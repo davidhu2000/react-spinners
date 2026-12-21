@@ -19,5 +19,6 @@ export { default as RiseLoader } from "./RiseLoader";
 export { default as RotateLoader } from "./RotateLoader";
 export { default as ScaleLoader } from "./ScaleLoader";
 export { default as SkewLoader } from "./SkewLoader";
+export { default as SlidingSquaresLoader } from "./SlidingSquaresLoader";
 export { default as SquareLoader } from "./SquareLoader";
 export { default as SyncLoader } from "./SyncLoader";
