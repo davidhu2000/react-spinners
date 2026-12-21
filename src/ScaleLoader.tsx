@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const scale = createAnimation(
   "ScaleLoader",
@@ -24,6 +24,8 @@ function ScaleLoader({
   barCount = 5,
   ...additionalprops
 }: LoaderHeightWidthRadiusProps & { barCount?: number }) {
+  useAnimations(loading, scale);
+
   const wrapper: CSSProperties = {
     display: "inherit",
     ...cssOverride,
@@ -37,7 +39,7 @@ function ScaleLoader({
       margin: cssValue(margin),
       borderRadius: cssValue(radius),
       display: "inline-block",
-      animation: `${scale} ${1 / speedMultiplier}s ${i * 0.1}s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
+      animation: `${scale.name} ${1 / speedMultiplier}s ${i * 0.1}s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
       animationFillMode: "both",
     };
   };

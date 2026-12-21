@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 import { LoaderSizeMarginProps } from "./helpers/props";
 
 const beat = createAnimation(
@@ -21,6 +21,8 @@ function BeatLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
+  useAnimations(loading, beat);
+
   const wrapper: CSSProperties = {
     display: "inherit",
     ...cssOverride,
@@ -34,7 +36,7 @@ function BeatLoader({
       height: cssValue(size),
       margin: cssValue(margin),
       borderRadius: "100%",
-      animation: `${beat} ${0.7 / speedMultiplier}s ${i % 2 ? "0s" : `${0.35 / speedMultiplier}s`} infinite linear`,
+      animation: `${beat.name} ${0.7 / speedMultiplier}s ${i % 2 ? "0s" : `${0.35 / speedMultiplier}s`} infinite linear`,
       animationFillMode: "both",
     };
   };

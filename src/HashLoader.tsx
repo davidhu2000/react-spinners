@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { calculateRgba } from "./helpers/colors";
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes, useAnimations } from "./helpers/animation";
 
 const getAnimationId = (color: string, size: number | string): string => {
   const value = `${color}-${size}`;
@@ -46,7 +46,7 @@ function HashLoader({
   const colorValue = calculateRgba(color, 0.75);
   const animationId = getAnimationId(color, size);
 
-  const before = createAnimation(
+  const before = keyframes(
     "HashLoader",
     `0% {width: ${thickness}px; box-shadow: ${lat}px ${-offset}px ${colorValue}, ${-lat}px ${offset}px ${colorValue}}
     35% {width: ${cssValue(size)}; box-shadow: 0 ${-offset}px ${colorValue}, 0 ${offset}px ${colorValue}}
@@ -55,7 +55,7 @@ function HashLoader({
     `before-${animationId}`
   );
 
-  const after = createAnimation(
+  const after = keyframes(
     "HashLoader",
     `0% {height: ${thickness}px; box-shadow: ${offset}px ${lat}px ${color}, ${-offset}px ${-lat}px ${color}}
     35% {height: ${cssValue(size)}; box-shadow: ${offset}px 0 ${color}, ${-offset}px 0 ${color}}
@@ -75,9 +75,11 @@ function HashLoader({
       borderRadius: `${value / 10}${unit}`,
       transform: "translate(-50%, -50%)",
       animationFillMode: "none",
-      animation: `${i === 1 ? before : after} ${2 / speedMultiplier}s infinite`,
+      animation: `${i === 1 ? before.name : after.name} ${2 / speedMultiplier}s infinite`,
     };
   };
+
+  useAnimations(loading, before, after);
 
   if (!loading) {
     return null;

@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 import { LoaderHeightWidthProps } from "./helpers/props";
 import { calculateRgba } from "./helpers/colors";
 
@@ -28,6 +28,8 @@ function BarLoader({
   width = 100,
   ...additionalprops
 }: LoaderHeightWidthProps) {
+  useAnimations(loading, long, short);
+
   const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
@@ -50,7 +52,7 @@ function BarLoader({
       borderRadius: 2,
       willChange: "left, right",
       animationFillMode: "forwards",
-      animation: `${i === 1 ? long : short} ${2.1 / speedMultiplier}s ${i === 2 ? `${1.15 / speedMultiplier}s` : ""} ${
+      animation: `${i === 1 ? long.name : short.name} ${2.1 / speedMultiplier}s ${i === 2 ? `${1.15 / speedMultiplier}s` : ""} ${
         i === 1 ? "cubic-bezier(0.65, 0.815, 0.735, 0.395)" : "cubic-bezier(0.165, 0.84, 0.44, 1)"
       } infinite`,
     };

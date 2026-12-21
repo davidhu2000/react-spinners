@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const right = createAnimation(
   "RingLoader",
@@ -26,6 +26,8 @@ function RingLoader({
   size = 60,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, right, left);
+
   const { value, unit } = parseLengthAndUnit(size);
 
   const wrapper: CSSProperties = {
@@ -48,7 +50,7 @@ function RingLoader({
       borderRadius: "100%",
       animationFillMode: "forwards",
       perspective: "800px",
-      animation: `${i === 1 ? right : left} ${2 / speedMultiplier}s 0s infinite linear`,
+      animation: `${i === 1 ? right.name : left.name} ${2 / speedMultiplier}s 0s infinite linear`,
     };
   };
 

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const grid = createAnimation(
   "GridLoader",
@@ -23,6 +23,8 @@ function GridLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
+  useAnimations(loading, grid);
+
   const sizeWithUnit = parseLengthAndUnit(size);
   const marginWithUnit = parseLengthAndUnit(margin);
 
@@ -45,7 +47,7 @@ function GridLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       animationFillMode: "both",
-      animation: `${grid} ${(rand / 100 + 0.6) / speedMultiplier}s ${rand / 100 - 0.2}s infinite ease`,
+      animation: `${grid.name} ${(rand / 100 + 0.6) / speedMultiplier}s ${rand / 100 - 0.2}s infinite ease`,
     };
   };
 

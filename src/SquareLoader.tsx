@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const square = createAnimation(
   "SquareLoader",
@@ -23,12 +23,14 @@ function SquareLoader({
   size = 50,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, square);
+
   const style: CSSProperties = {
     backgroundColor: color,
     width: cssValue(size),
     height: cssValue(size),
     display: "inline-block",
-    animation: `${square} ${3 / speedMultiplier}s 0s infinite cubic-bezier(0.09, 0.57, 0.49, 0.9)`,
+    animation: `${square.name} ${3 / speedMultiplier}s 0s infinite cubic-bezier(0.09, 0.57, 0.49, 0.9)`,
     animationFillMode: "both",
     ...cssOverride,
   };

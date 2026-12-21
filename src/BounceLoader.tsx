@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const bounce = createAnimation(
   "BounceLoader",
@@ -20,6 +20,8 @@ function BounceLoader({
   size = 60,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, bounce);
+
   const style = (i: number): CSSProperties => {
     const animationTiming = i === 1 ? `${1 / speedMultiplier}s` : "0s";
     return {
@@ -31,7 +33,7 @@ function BounceLoader({
       opacity: 0.6,
       top: 0,
       left: 0,
-      animation: `${bounce} ${2.1 / speedMultiplier}s ${animationTiming} infinite ease-in-out both`,
+      animation: `${bounce.name} ${2.1 / speedMultiplier}s ${animationTiming} infinite ease-in-out both`,
     };
   };
 

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const clip = createAnimation(
   "ClipLoader",
@@ -20,6 +20,8 @@ function ClipLoader({
   size = 35,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, clip);
+
   const style: CSSProperties = {
     background: "transparent !important",
     width: cssValue(size),
@@ -31,7 +33,7 @@ function ClipLoader({
     borderLeftColor: color,
     borderRightColor: color,
     display: "inline-block",
-    animation: `${clip} ${0.75 / speedMultiplier}s 0s infinite linear`,
+    animation: `${clip.name} ${0.75 / speedMultiplier}s 0s infinite linear`,
     animationFillMode: "both",
     ...cssOverride,
   };

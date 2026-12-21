@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 import { LoaderSizeProps } from "./helpers/props";
 import { cssValue } from "./helpers/unitConverter";
 
@@ -38,6 +38,8 @@ function SlidingSquaresLoader({
   size = 80,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, ...slides);
+
   if (!loading) {
     return null;
   }
@@ -64,10 +66,10 @@ function SlidingSquaresLoader({
     <span style={wrapper} {...additionalprops}>
       {slides.map((slide) => (
         <span
-          key={slide}
+          key={slide.name}
           style={{
             ...square,
-            animation: `${slide} ${2.4 / speedMultiplier}s ease-in-out infinite`,
+            animation: `${slide.name} ${2.4 / speedMultiplier}s ease-in-out infinite`,
           }}
         />
       ))}

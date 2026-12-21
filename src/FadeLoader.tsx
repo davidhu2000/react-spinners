@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const fade = createAnimation("FadeLoader", "50% {opacity: 0.3} 100% {opacity: 1}", "fade");
 
@@ -19,6 +19,8 @@ function FadeLoader({
   margin = 2,
   ...additionalprops
 }: LoaderHeightWidthRadiusProps) {
+  useAnimations(loading, fade);
+
   const { value } = parseLengthAndUnit(margin);
   const radiusValue = value + 18;
   const quarter = radiusValue / 2 + radiusValue / 5.5;
@@ -44,7 +46,7 @@ function FadeLoader({
       borderRadius: cssValue(radius),
       transition: "2s",
       animationFillMode: "both",
-      animation: `${fade} ${1.2 / speedMultiplier}s ${i * 0.12}s infinite ease-in-out`,
+      animation: `${fade.name} ${1.2 / speedMultiplier}s ${i * 0.12}s infinite ease-in-out`,
     };
   };
 

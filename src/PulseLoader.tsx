@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const pulse = createAnimation(
   "PulseLoader",
@@ -21,6 +21,8 @@ function PulseLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
+  useAnimations(loading, pulse);
+
   const wrapper: CSSProperties = {
     display: "inherit",
     ...cssOverride,
@@ -34,7 +36,7 @@ function PulseLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       display: "inline-block",
-      animation: `${pulse} ${0.75 / speedMultiplier}s ${
+      animation: `${pulse.name} ${0.75 / speedMultiplier}s ${
         (i * 0.12) / speedMultiplier
       }s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
       animationFillMode: "both",

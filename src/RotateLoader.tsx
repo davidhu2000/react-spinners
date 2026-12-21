@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 const rotate = createAnimation(
   "RotateLoader",
@@ -21,6 +21,8 @@ function RotateLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
+  useAnimations(loading, rotate);
+
   const { value, unit } = parseLengthAndUnit(margin);
 
   const ball: CSSProperties = {
@@ -35,7 +37,7 @@ function RotateLoader({
     display: "inline-block",
     position: "relative",
     animationFillMode: "both",
-    animation: `${rotate} ${1 / speedMultiplier}s 0s infinite cubic-bezier(0.7, -0.13, 0.22, 0.86)`,
+    animation: `${rotate.name} ${1 / speedMultiplier}s 0s infinite cubic-bezier(0.7, -0.13, 0.22, 0.86)`,
     ...cssOverride,
   };
 

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes, useAnimations } from "./helpers/animation";
 
 function RiseLoader({
   loading = true,
@@ -20,7 +20,7 @@ function RiseLoader({
     ...cssOverride,
   };
 
-  const even = createAnimation(
+  const even = keyframes(
     "RiseLoader",
     `0% {transform: scale(1.1)}
     25% {transform: translateY(-${size}px)}
@@ -30,7 +30,7 @@ function RiseLoader({
     "even"
   );
 
-  const odd = createAnimation(
+  const odd = keyframes(
     "RiseLoader",
     `0% {transform: scale(0.4)}
     25% {transform: translateY(${size}px)}
@@ -48,10 +48,12 @@ function RiseLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       display: "inline-block",
-      animation: `${i % 2 === 0 ? even : odd} ${1 / speedMultiplier}s 0s infinite cubic-bezier(0.15, 0.46, 0.9, 0.6)`,
+      animation: `${i % 2 === 0 ? even.name : odd.name} ${1 / speedMultiplier}s 0s infinite cubic-bezier(0.15, 0.46, 0.9, 0.6)`,
       animationFillMode: "both",
     };
   };
+
+  useAnimations(loading, even, odd);
 
   if (!loading) {
     return null;

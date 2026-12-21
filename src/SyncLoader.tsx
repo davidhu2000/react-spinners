@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 import { cssValue } from "./helpers/unitConverter";
 
 const sync = createAnimation(
@@ -23,6 +23,8 @@ function SyncLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
+  useAnimations(loading, sync);
+
   const wrapper: CSSProperties = {
     display: "inherit",
     ...cssOverride,
@@ -36,7 +38,7 @@ function SyncLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       display: "inline-block",
-      animation: `${sync} ${0.6 / speedMultiplier}s ${i * 0.07}s infinite ease-in-out`,
+      animation: `${sync.name} ${0.6 / speedMultiplier}s ${i * 0.07}s infinite ease-in-out`,
       animationFillMode: "both",
     };
   };

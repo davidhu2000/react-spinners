@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, useAnimations } from "./helpers/animation";
 
 // 1.5 4.5 7.5
 const distance = [1, 3, 5];
@@ -66,6 +66,8 @@ function PropagateLoader({
   size = 15,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, ...propagate);
+
   const { value, unit } = parseLengthAndUnit(size);
 
   const wrapper: CSSProperties = {
@@ -82,7 +84,7 @@ function PropagateLoader({
       height: `${value}${unit}`,
       background: color,
       borderRadius: "50%",
-      animation: `${propagate[i]} ${1.5 / speedMultiplier}s infinite`,
+      animation: `${propagate[i].name} ${1.5 / speedMultiplier}s infinite`,
       animationFillMode: "forwards",
     };
   };
