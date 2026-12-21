@@ -5,7 +5,7 @@ import testingLibrary from "eslint-plugin-testing-library";
 import tsParser from "@typescript-eslint/parser";
 
 export default [
-  { ignores: [".yarn/releases/*"] },
+  { ignores: [".yarn/releases/*", "coverage/**", "dist/**"] },
   {
     plugins: {
       "@typescript-eslint": typescriptEslint,

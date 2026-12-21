@@ -45,7 +45,7 @@ jobs:
       - if: steps.package.outputs.changed == 'true'
         run: node .yarn/releases/yarn-4.18.0.cjs run lint --max-warnings=0
       - if: steps.package.outputs.changed == 'true'
-        run: node .yarn/releases/yarn-4.18.0.cjs run test --runInBand
+        run: node .yarn/releases/yarn-4.18.0.cjs run test
       - if: steps.package.outputs.changed == 'true'
         run: node .yarn/releases/yarn-4.18.0.cjs run prepare
       - name: Publish package

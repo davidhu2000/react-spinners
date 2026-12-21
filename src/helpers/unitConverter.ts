@@ -37,15 +37,11 @@ export function parseLengthAndUnit(size: number | string): LengthObject {
       unit: "px",
     };
   }
-  let value: number;
-  const valueString: string = (size.match(/^[0-9.]*/) || "").toString();
-  if (valueString.includes(".")) {
-    value = parseFloat(valueString);
-  } else {
-    value = parseInt(valueString, 10);
-  }
 
-  const unit: string = (size.match(/[^0-9]*$/) || "").toString();
+  // Both patterns match even when the numeric prefix or unit is empty.
+  const valueString = size.match(/^[0-9.]*/)![0];
+  const unit = size.match(/[^0-9]*$/)![0];
+  const value = valueString.includes(".") ? parseFloat(valueString) : parseInt(valueString, 10);
 
   if (cssUnit[unit]) {
     return {

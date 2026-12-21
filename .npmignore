@@ -22,7 +22,7 @@ template.html
 coverage
 src
 tslint.json
-jest.config.*
+vitest.config.*
 CODEOWNERS
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
