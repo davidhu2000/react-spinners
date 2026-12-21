@@ -4,15 +4,16 @@ import * as React from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
 const pacman = [
-  createAnimation(
+  keyframes(
     "PacmanLoader",
     "0% {transform: rotate(0deg)} 50% {transform: rotate(-44deg)}",
     "pacman-1"
   ),
-  createAnimation(
+  keyframes(
     "PacmanLoader",
     "0% {transform: rotate(0deg)} 50% {transform: rotate(44deg)}",
     "pacman-2"
@@ -39,7 +40,7 @@ function PacmanLoader({
     ...cssOverride,
   };
 
-  const ball = createAnimation(
+  const ball = keyframes(
     "PacmanLoader",
     `75% {opacity: 0.7}
     100% {transform: translate(${`${-4 * value}${unit}`}, ${`${-value / 4}${unit}`})}`,
@@ -59,7 +60,7 @@ function PacmanLoader({
       position: "absolute",
       top: `${value}${unit}`,
       left: `${value * 4}${unit}`,
-      animation: `${ball} ${ballDuration}s ${delay}s infinite linear`,
+      animation: `${ball.name} ${ballDuration}s ${delay}s infinite linear`,
       animationFillMode: "both",
     };
   };
@@ -78,13 +79,15 @@ function PacmanLoader({
       borderBottom: i === 0 ? s2 : s1,
       borderRadius: cssValue(size),
       position: "absolute",
-      animation: `${pacman[i]} ${0.8 / speedMultiplier}s infinite ease-in-out`,
+      animation: `${pacman[i].name} ${0.8 / speedMultiplier}s infinite ease-in-out`,
       animationFillMode: "both",
     };
   };
 
   const pac = pacmanStyle(0);
   const man = pacmanStyle(1);
+
+  useAnimations(loading, ...pacman, ball);
 
   if (!loading) {
     return null;

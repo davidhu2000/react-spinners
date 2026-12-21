@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
-const moon = createAnimation("MoonLoader", "100% {transform: rotate(360deg)}", "moon");
+const moon = keyframes("MoonLoader", "100% {transform: rotate(360deg)}", "moon");
 
 function MoonLoader({
   loading = true,
@@ -16,6 +17,8 @@ function MoonLoader({
   size = 60,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, moon);
+
   const { value, unit } = parseLengthAndUnit(size);
   const moonSize = Math.round(value / 7);
 
@@ -24,7 +27,7 @@ function MoonLoader({
     position: "relative",
     width: `${`${value + moonSize * 2}${unit}`}`,
     height: `${`${value + moonSize * 2}${unit}`}`,
-    animation: `${moon} ${0.6 / speedMultiplier}s 0s infinite linear`,
+    animation: `${moon.name} ${0.6 / speedMultiplier}s 0s infinite linear`,
     animationFillMode: "forwards",
     ...cssOverride,
   };
@@ -43,7 +46,7 @@ function MoonLoader({
     opacity: "0.8",
     position: "absolute",
     top: `${`${value / 2 - moonSize / 2}${unit}`}`,
-    animation: `${moon} ${0.6 / speedMultiplier}s 0s infinite linear`,
+    animation: `${moon.name} ${0.6 / speedMultiplier}s 0s infinite linear`,
     animationFillMode: "forwards",
   };
 

@@ -33,11 +33,3 @@ export function createAnimationSheet() {
 
   return { insert };
 }
-
-const defaultSheet = createAnimationSheet();
-
-export function createAnimation(loaderName: string, frames: string, suffix: string) {
-  const animation = keyframes(loaderName, frames, suffix);
-  if (typeof document !== "undefined") defaultSheet.insert(animation);
-  return animation.name;
-}

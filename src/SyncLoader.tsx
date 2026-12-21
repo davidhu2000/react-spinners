@@ -3,10 +3,11 @@
 import * as React from "react";
 
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 import { cssValue } from "./helpers/unitConverter";
 
-const sync = createAnimation(
+const sync = keyframes(
   "SyncLoader",
   `33% {transform: translateY(10px)}
   66% {transform: translateY(-10px)}
@@ -23,6 +24,8 @@ function SyncLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
+  useAnimations(loading, sync);
+
   const wrapper: React.CSSProperties = {
     display: "inherit",
     ...cssOverride,
@@ -36,7 +39,7 @@ function SyncLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       display: "inline-block",
-      animation: `${sync} ${0.6 / speedMultiplier}s ${i * 0.07}s infinite ease-in-out`,
+      animation: `${sync.name} ${0.6 / speedMultiplier}s ${i * 0.07}s infinite ease-in-out`,
       animationFillMode: "both",
     };
   };

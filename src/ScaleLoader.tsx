@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
-const scale = createAnimation(
+const scale = keyframes(
   "ScaleLoader",
   "0% {transform: scaley(1.0)} 50% {transform: scaley(0.4)} 100% {transform: scaley(1.0)}",
   "scale"
@@ -24,6 +25,8 @@ function ScaleLoader({
   barCount = 5,
   ...additionalprops
 }: LoaderHeightWidthRadiusProps & { barCount?: number }) {
+  useAnimations(loading, scale);
+
   const wrapper: React.CSSProperties = {
     display: "inherit",
     ...cssOverride,
@@ -37,7 +40,7 @@ function ScaleLoader({
       margin: cssValue(margin),
       borderRadius: cssValue(radius),
       display: "inline-block",
-      animation: `${scale} ${1 / speedMultiplier}s ${i * 0.1}s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
+      animation: `${scale.name} ${1 / speedMultiplier}s ${i * 0.1}s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
       animationFillMode: "both",
     };
   };

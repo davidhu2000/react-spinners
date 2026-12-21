@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { keyframes } from "./helpers/animation";
+import { useAnimations } from "./helpers/SpinnersProvider";
 
-const circle = createAnimation(
+const circle = keyframes(
   "CircleLoader",
   "0% {transform: rotate(0deg)} 50% {transform: rotate(180deg)} 100% {transform: rotate(360deg)}",
   "circle"
@@ -20,6 +21,8 @@ function CircleLoader({
   size = 50,
   ...additionalprops
 }: LoaderSizeProps) {
+  useAnimations(loading, circle);
+
   const wrapper: React.CSSProperties = {
     display: "inherit",
     position: "relative",
@@ -43,7 +46,7 @@ function CircleLoader({
       transition: "2s",
       top: `${i * 0.7 * 2.5}%`,
       left: `${i * 0.35 * 2.5}%`,
-      animation: `${circle} ${1 / speedMultiplier}s ${(i * 0.2) / speedMultiplier}s infinite linear`,
+      animation: `${circle.name} ${1 / speedMultiplier}s ${(i * 0.2) / speedMultiplier}s infinite linear`,
     };
   };
 
