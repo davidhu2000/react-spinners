@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, type CSSProperties, type JSX } from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
@@ -23,7 +23,7 @@ function ScaleLoader({
   margin = 2,
   barCount = 5,
   ...additionalprops
-}: LoaderHeightWidthRadiusProps & { barCount?: number }): JSX.Element | null {
+}: LoaderHeightWidthRadiusProps & { barCount?: number }) {
   const wrapper: CSSProperties = {
     display: "inherit",
     ...cssOverride,

@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, type CSSProperties, type JSX } from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -19,7 +19,7 @@ function BounceLoader({
   cssOverride = {},
   size = 60,
   ...additionalprops
-}: LoaderSizeProps): JSX.Element | null {
+}: LoaderSizeProps) {
   const style = (i: number): CSSProperties => {
     const animationTiming = i === 1 ? `${1 / speedMultiplier}s` : "0s";
     return {

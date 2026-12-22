@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, type CSSProperties, type JSX } from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -29,7 +29,7 @@ function ClimbingBoxLoader({
   cssOverride = {},
   size = 15,
   ...additionalprops
-}: LoaderSizeProps): JSX.Element | null {
+}: LoaderSizeProps) {
   const container: CSSProperties = {
     display: "inherit",
     position: "relative",

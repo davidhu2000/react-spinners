@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, type CSSProperties, type JSX } from "react";
+import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -15,7 +15,7 @@ function MoonLoader({
   cssOverride = {},
   size = 60,
   ...additionalprops
-}: LoaderSizeProps): JSX.Element | null {
+}: LoaderSizeProps) {
   const { value, unit } = parseLengthAndUnit(size);
   const moonSize = Math.round(value / 7);
 

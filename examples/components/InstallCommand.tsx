@@ -1,4 +1,4 @@
-import { createElement, useState } from "react";
+import { useState } from "react";
 
 import { CheckIcon, CopyIcon } from "./Icons";
 import { useCopied } from "../useCopied";

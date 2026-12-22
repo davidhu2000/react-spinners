@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, type CSSProperties, type JSX } from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -22,7 +22,7 @@ function SquareLoader({
   cssOverride = {},
   size = 50,
   ...additionalprops
-}: LoaderSizeProps): JSX.Element | null {
+}: LoaderSizeProps) {
   const style: CSSProperties = {
     backgroundColor: color,
     width: cssValue(size),

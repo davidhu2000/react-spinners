@@ -1,4 +1,4 @@
-import { createElement, Fragment, useEffect, useState, type ComponentType, type JSX } from "react";
+import { useEffect, useState, type ComponentType, type JSX } from "react";
 import { createRoot } from "react-dom/client";
 
 import { ControlValues, Controls, InstallCommand, SpinnerCard, ThemeToggle } from "./components";

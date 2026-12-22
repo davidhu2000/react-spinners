@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, type CSSProperties, type JSX } from "react";
+import type { CSSProperties } from "react";
 
 import { createAnimation } from "./helpers/animation";
 import { LoaderSizeProps } from "./helpers/props";
@@ -37,7 +37,7 @@ function SlidingSquaresLoader({
   cssOverride = {},
   size = 80,
   ...additionalprops
-}: LoaderSizeProps): JSX.Element | null {
+}: LoaderSizeProps) {
   if (!loading) {
     return null;
   }

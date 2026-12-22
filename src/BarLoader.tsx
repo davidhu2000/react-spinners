@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, type CSSProperties, type JSX } from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { createAnimation } from "./helpers/animation";
@@ -27,7 +27,7 @@ function BarLoader({
   height = 4,
   width = 100,
   ...additionalprops
-}: LoaderHeightWidthProps): JSX.Element | null {
+}: LoaderHeightWidthProps) {
   const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
