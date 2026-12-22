@@ -180,3 +180,29 @@ The table below has the default values for each loader.
 |       ScaleLoader |      |  `35`  |  `4`  |  `2`   |  `2`   |
 | SlidingSquaresLoader | `80` |        |       |        |        |
 |        SyncLoader | `15` |        |       |        |  `2`   |
+
+### Resizing `FadeLoader`
+
+`height` and `width` set the size of each of the eight bars, `radius` rounds their corners, and `margin` adjusts their spacing. For smaller bars and a tighter arrangement, reduce these values:
+
+```jsx
+<FadeLoader height={10} width={3} radius={1} margin={0} />
+```
+
+To fit the entire animation inside a small area, such as a 24px-high button, scale the loader with `cssOverride` and give its container the desired dimensions. Using the default bar sizes, the following example keeps the spinner inside a 24px square:
+
+```jsx
+<span style={{ display: "inline-block", position: "relative", width: 24, height: 24 }}>
+  <FadeLoader
+    aria-label="Loading"
+    role="status"
+    cssOverride={{
+      position: "absolute",
+      top: 9,
+      left: 10,
+      transform: "scale(0.35)",
+      transformOrigin: "top left",
+    }}
+  />
+</span>
+```
