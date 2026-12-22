@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -30,7 +30,7 @@ function ClimbingBoxLoader({
   size = 15,
   ...additionalprops
 }: LoaderSizeProps) {
-  const container: React.CSSProperties = {
+  const container: CSSProperties = {
     display: "inherit",
     position: "relative",
     width: "7.1em",
@@ -38,7 +38,7 @@ function ClimbingBoxLoader({
     ...cssOverride,
   };
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     position: "absolute",
     top: "50%",
     left: "50%",
@@ -49,7 +49,7 @@ function ClimbingBoxLoader({
     fontSize: cssValue(size),
   };
 
-  const style: React.CSSProperties = {
+  const style: CSSProperties = {
     position: "absolute",
     left: "0",
     bottom: "-0.1em",
@@ -63,7 +63,7 @@ function ClimbingBoxLoader({
     animation: `${climbingBox} ${2.5 / speedMultiplier}s infinite cubic-bezier(0.79, 0, 0.47, 0.97)`,
   };
 
-  const hill: React.CSSProperties = {
+  const hill: CSSProperties = {
     position: "absolute",
     width: "7.1em",
     height: "7.1em",

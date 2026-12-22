@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -68,13 +68,13 @@ function PropagateLoader({
 }: LoaderSizeProps) {
   const { value, unit } = parseLengthAndUnit(size);
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     ...cssOverride,
   };
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     return {
       position: "absolute",
       fontSize: `${value / 3}${unit}`,

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -20,7 +20,7 @@ function BounceLoader({
   size = 60,
   ...additionalprops
 }: LoaderSizeProps) {
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     const animationTiming = i === 1 ? `${1 / speedMultiplier}s` : "0s";
     return {
       position: "absolute",
@@ -35,7 +35,7 @@ function BounceLoader({
     };
   };
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     width: cssValue(size),

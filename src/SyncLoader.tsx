@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { CSSProperties } from "react";
 
 import { LoaderSizeMarginProps } from "./helpers/props";
 import { createAnimation } from "./helpers/animation";
@@ -23,12 +23,12 @@ function SyncLoader({
   margin = 2,
   ...additionalprops
 }: LoaderSizeMarginProps) {
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     ...cssOverride,
   };
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     return {
       backgroundColor: color,
       width: cssValue(size),

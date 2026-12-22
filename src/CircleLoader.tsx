@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -20,7 +20,7 @@ function CircleLoader({
   size = 50,
   ...additionalprops
 }: LoaderSizeProps) {
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     width: cssValue(size),
@@ -28,7 +28,7 @@ function CircleLoader({
     ...cssOverride,
   };
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     const { value, unit } = parseLengthAndUnit(size);
 
     return {

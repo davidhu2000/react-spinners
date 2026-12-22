@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -19,7 +19,7 @@ function MoonLoader({
   const { value, unit } = parseLengthAndUnit(size);
   const moonSize = Math.round(value / 7);
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     width: `${`${value + moonSize * 2}${unit}`}`,
@@ -29,7 +29,7 @@ function MoonLoader({
     ...cssOverride,
   };
 
-  const ballStyle = (size: number): React.CSSProperties => {
+  const ballStyle = (size: number): CSSProperties => {
     return {
       width: cssValue(size),
       height: cssValue(size),
@@ -37,7 +37,7 @@ function MoonLoader({
     };
   };
 
-  const ball: React.CSSProperties = {
+  const ball: CSSProperties = {
     ...ballStyle(moonSize),
     backgroundColor: `${color}`,
     opacity: "0.8",
@@ -47,7 +47,7 @@ function MoonLoader({
     animationFillMode: "forwards",
   };
 
-  const circle: React.CSSProperties = {
+  const circle: CSSProperties = {
     ...ballStyle(value),
     border: `${moonSize}px solid ${color}`,
     opacity: "0.1",

@@ -1,4 +1,4 @@
-import * as React from "react";
+import type { ComponentType } from "react";
 
 import { CheckIcon, CopyIcon } from "./Icons";
 import { buildSnippet, sizeProps, SpinnerSettings } from "../loaderProps";
@@ -9,7 +9,7 @@ type LoaderProps = LoaderSizeMarginProps & LoaderHeightWidthRadiusProps;
 
 interface SpinnerCardProps {
   name: string;
-  Spinner: React.ComponentType<LoaderProps>;
+  Spinner: ComponentType<LoaderProps>;
   settings: SpinnerSettings;
 }
 

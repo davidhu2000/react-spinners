@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -19,7 +19,7 @@ function PuffLoader({
   size = 60,
   ...additionalprops
 }: LoaderSizeProps) {
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     width: cssValue(size),
@@ -27,7 +27,7 @@ function PuffLoader({
     ...cssOverride,
   };
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     return {
       position: "absolute",
       height: cssValue(size),

@@ -1,5 +1,3 @@
-import * as React from "react";
-
 import ColorPicker from "./ColorPicker";
 import { SearchIcon } from "./Icons";
 

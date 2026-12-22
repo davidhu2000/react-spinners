@@ -46,7 +46,7 @@ Each loader accepts a `loading` prop as a boolean. The loader will render `null`
 ### Example
 
 ```tsx
-import { useState, CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { ClipLoader } from "react-spinners";
 
 const override: CSSProperties = {
@@ -86,16 +86,16 @@ export default App;
 <details><summary>Example using React Class</summary>
 
 ```tsx
-import React from "react";
+import { Component, type CSSProperties } from "react";
 import { ClipLoader } from "react-spinners";
 
-const override: React.CSSProperties = {
+const override: CSSProperties = {
   display: "block",
   margin: "0 auto",
   borderColor: "red",
 };
 
-class AwesomeComponent extends React.Component {
+class AwesomeComponent extends Component {
   constructor(props) {
     super(props);
     this.state = {

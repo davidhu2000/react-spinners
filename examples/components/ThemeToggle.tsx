@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 import { MoonIcon, SunIcon } from "./Icons";
 
@@ -15,9 +15,9 @@ function readTheme(): Theme {
 }
 
 function ThemeToggle() {
-  const [theme, setTheme] = React.useState<Theme>(readTheme);
+  const [theme, setTheme] = useState<Theme>(readTheme);
 
-  React.useEffect(() => {
+  useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
