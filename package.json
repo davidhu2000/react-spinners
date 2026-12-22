@@ -40,7 +40,7 @@
     "patch": "npm version patch && npm publish && npm run clean",
     "minor": "npm version minor && npm publish && npm run clean",
     "major": "npm version major && npm publish && npm run clean",
-    "clean": "rm -rf helpers/; rm -f *Loader.js; rm -f *Loader.d.ts; rm -f index.js; rm -f index.d.ts; rm -rf esm",
+    "clean": "rm -rf helpers/; rm -f *Loader.js; rm -f *Loader.d.ts; rm -f index.js index.d.ts loaders.js loaders.d.ts; rm -rf esm",
     "lint": "eslint",
     "test": "vitest run",
     "remove:tag": "npm dist-tag rm react-spinners next",

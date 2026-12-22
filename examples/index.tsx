@@ -2,7 +2,7 @@ import * as React from "react";
 import { createRoot } from "react-dom/client";
 
 import { ControlValues, Controls, InstallCommand, SpinnerCard, ThemeToggle } from "./components";
-import * as Spinners from "../src";
+import * as Spinners from "../src/loaders";
 import "./styles.css";
 
 const loaders = Object.entries(Spinners) as [string, React.ComponentType<any>][];
