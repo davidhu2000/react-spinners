@@ -1,7 +1,6 @@
 "use client";
 
-import { createElement } from "react";
-import type { CSSProperties, JSX } from "react";
+import { createElement, type CSSProperties, type JSX } from "react";
 
 import { LoaderSizeMarginProps } from "./helpers/props";
 import { createAnimation } from "./helpers/animation";

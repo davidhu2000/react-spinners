@@ -1,7 +1,6 @@
 "use client";
 
-import { createElement } from "react";
-import type { CSSProperties, JSX } from "react";
+import { createElement, type CSSProperties, type JSX } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { createAnimation } from "./helpers/animation";

@@ -1,5 +1,4 @@
-import { createElement, Fragment, useEffect, useState } from "react";
-import type { ComponentType, ReactElement } from "react";
+import { createElement, Fragment, useEffect, useState, type ComponentType, type JSX } from "react";
 import { createRoot } from "react-dom/client";
 
 import { ControlValues, Controls, InstallCommand, SpinnerCard, ThemeToggle } from "./components";
@@ -55,7 +54,7 @@ function Gallery() {
   );
 }
 
-function mount(id: string, element: ReactElement) {
+function mount(id: string, element: JSX.Element) {
   const node = document.getElementById(id);
 
   if (node) {

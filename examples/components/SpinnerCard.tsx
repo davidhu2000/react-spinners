@@ -1,5 +1,4 @@
-import { createElement } from "react";
-import type { ComponentType } from "react";
+import { createElement, type ComponentType } from "react";
 
 import { CheckIcon, CopyIcon } from "./Icons";
 import { buildSnippet, sizeProps, SpinnerSettings } from "../loaderProps";
