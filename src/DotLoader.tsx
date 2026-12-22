@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React, { JSX } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -21,7 +21,7 @@ function DotLoader({
   cssOverride = {},
   size = 60,
   ...additionalprops
-}: LoaderSizeProps) {
+}: LoaderSizeProps): JSX.Element | null {
   const wrapper: React.CSSProperties = {
     display: "inherit",
     position: "relative",

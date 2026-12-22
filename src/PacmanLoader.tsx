@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React, { JSX } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
@@ -27,7 +27,7 @@ function PacmanLoader({
   size = 25,
   margin = 2,
   ...additionalprops
-}: LoaderSizeMarginProps) {
+}: LoaderSizeMarginProps): JSX.Element | null {
   const { value, unit } = parseLengthAndUnit(size);
 
   const wrapper: React.CSSProperties = {

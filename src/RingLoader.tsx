@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React, { JSX } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -25,7 +25,7 @@ function RingLoader({
   cssOverride = {},
   size = 60,
   ...additionalprops
-}: LoaderSizeProps) {
+}: LoaderSizeProps): JSX.Element | null {
   const { value, unit } = parseLengthAndUnit(size);
 
   const wrapper: React.CSSProperties = {

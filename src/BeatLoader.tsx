@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React, { JSX } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { createAnimation } from "./helpers/animation";
@@ -20,7 +20,7 @@ function BeatLoader({
   size = 15,
   margin = 2,
   ...additionalprops
-}: LoaderSizeMarginProps) {
+}: LoaderSizeMarginProps): JSX.Element | null {
   const wrapper: React.CSSProperties = {
     display: "inherit",
     ...cssOverride,

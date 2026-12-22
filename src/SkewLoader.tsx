@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React, { JSX } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -19,7 +19,7 @@ function SkewLoader({
   cssOverride = {},
   size = 20,
   ...additionalprops
-}: LoaderSizeProps) {
+}: LoaderSizeProps): JSX.Element | null {
   const style: React.CSSProperties = {
     width: "0",
     height: "0",

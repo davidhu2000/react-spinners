@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React, { JSX } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
@@ -20,7 +20,7 @@ function RotateLoader({
   size = 15,
   margin = 2,
   ...additionalprops
-}: LoaderSizeMarginProps) {
+}: LoaderSizeMarginProps): JSX.Element | null {
   const { value, unit } = parseLengthAndUnit(margin);
 
   const ball: React.CSSProperties = {

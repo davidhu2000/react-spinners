@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React, { JSX } from "react";
 
 import { LoaderSizeMarginProps } from "./helpers/props";
 import { createAnimation } from "./helpers/animation";
@@ -22,7 +22,7 @@ function SyncLoader({
   size = 15,
   margin = 2,
   ...additionalprops
-}: LoaderSizeMarginProps) {
+}: LoaderSizeMarginProps): JSX.Element | null {
   const wrapper: React.CSSProperties = {
     display: "inherit",
     ...cssOverride,

@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 
 import { CheckIcon, CopyIcon } from "./Icons";
 import { buildSnippet, sizeProps, SpinnerSettings } from "../loaderProps";

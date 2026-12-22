@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 import { HexColorInput, HexAlphaColorPicker } from "react-colorful";
 
 const PRESETS = ["#36d7b7", "#6366f1", "#ec4899", "#f59e0b", "#22d3ee", "#a3e635", "#f43f5e"];
