@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -18,7 +19,7 @@ function ClockLoader({
 }: LoaderSizeProps): JSX.Element | null {
   const { value, unit } = parseLengthAndUnit(size);
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     width: `${value}${unit}`,
@@ -29,7 +30,7 @@ function ClockLoader({
     ...cssOverride,
   };
 
-  const minute: React.CSSProperties = {
+  const minute: CSSProperties = {
     position: "absolute",
     backgroundColor: color,
     width: `${value / 3}px`,
@@ -40,7 +41,7 @@ function ClockLoader({
     animation: `${rotate} ${8 / speedMultiplier}s linear infinite`,
   };
 
-  const hour: React.CSSProperties = {
+  const hour: CSSProperties = {
     position: "absolute",
     backgroundColor: color,
     width: `${value / 2.4}px`,

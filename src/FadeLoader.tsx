@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
@@ -23,7 +24,7 @@ function FadeLoader({
   const radiusValue = value + 18;
   const quarter = radiusValue / 2 + radiusValue / 5.5;
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     fontSize: "0",
@@ -34,7 +35,7 @@ function FadeLoader({
     ...cssOverride,
   };
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     return {
       position: "absolute",
       width: cssValue(width),
@@ -48,47 +49,47 @@ function FadeLoader({
     };
   };
 
-  const a: React.CSSProperties = {
+  const a: CSSProperties = {
     ...style(1),
     top: `${radiusValue}px`,
     left: "0",
   };
-  const b: React.CSSProperties = {
+  const b: CSSProperties = {
     ...style(2),
     top: `${quarter}px`,
     left: `${quarter}px`,
     transform: "rotate(-45deg)",
   };
-  const c: React.CSSProperties = {
+  const c: CSSProperties = {
     ...style(3),
     top: "0",
     left: `${radiusValue}px`,
     transform: "rotate(90deg)",
   };
-  const d: React.CSSProperties = {
+  const d: CSSProperties = {
     ...style(4),
     top: `${-1 * quarter}px`,
     left: `${quarter}px`,
     transform: "rotate(45deg)",
   };
-  const e: React.CSSProperties = {
+  const e: CSSProperties = {
     ...style(5),
     top: `${-1 * radiusValue}px`,
     left: "0",
   };
-  const f: React.CSSProperties = {
+  const f: CSSProperties = {
     ...style(6),
     top: `${-1 * quarter}px`,
     left: `${-1 * quarter}px`,
     transform: "rotate(-45deg)",
   };
-  const g: React.CSSProperties = {
+  const g: CSSProperties = {
     ...style(7),
     top: "0",
     left: `${-1 * radiusValue}px`,
     transform: "rotate(90deg)",
   };
-  const h: React.CSSProperties = {
+  const h: CSSProperties = {
     ...style(8),
     top: `${quarter}px`,
     left: `${-1 * quarter}px`,

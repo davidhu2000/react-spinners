@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -28,7 +29,7 @@ function RingLoader({
 }: LoaderSizeProps): JSX.Element | null {
   const { value, unit } = parseLengthAndUnit(size);
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     width: cssValue(size),
     height: cssValue(size),
@@ -36,7 +37,7 @@ function RingLoader({
     ...cssOverride,
   };
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     return {
       position: "absolute",
       top: "0",

@@ -8,6 +8,8 @@
     "strictBindCallApply": true,
     "module": "es2015",
     "jsx": "react",
+    "jsxFactory": "createElement",
+    "jsxFragmentFactory": "Fragment",
     "target": "es5",
     "moduleResolution": "node",
     "experimentalDecorators": true,

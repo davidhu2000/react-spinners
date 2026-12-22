@@ -1,4 +1,4 @@
-import React from "react";
+import { createElement, useState } from "react";
 
 import { CheckIcon, CopyIcon } from "./Icons";
 import { useCopied } from "../useCopied";
@@ -15,7 +15,7 @@ type Manager = keyof typeof COMMANDS;
 const MANAGERS = Object.keys(COMMANDS) as Manager[];
 
 function InstallCommand() {
-  const [manager, setManager] = React.useState<Manager>("npm");
+  const [manager, setManager] = useState<Manager>("npm");
   const [copied, copy] = useCopied();
 
   return (

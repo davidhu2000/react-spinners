@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { createAnimation } from "./helpers/animation";
 import { LoaderSizeProps } from "./helpers/props";
@@ -42,7 +43,7 @@ function SlidingSquaresLoader({
     return null;
   }
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inline-block",
     position: "relative",
     width: cssValue(size),
@@ -50,7 +51,7 @@ function SlidingSquaresLoader({
     ...cssOverride,
   };
 
-  const square: React.CSSProperties = {
+  const square: CSSProperties = {
     position: "absolute",
     top: 0,
     left: 0,

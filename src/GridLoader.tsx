@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
@@ -29,14 +30,14 @@ function GridLoader({
   const width =
     parseFloat(sizeWithUnit.value.toString()) * 3 + parseFloat(marginWithUnit.value.toString()) * 6;
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     width: `${width}${sizeWithUnit.unit}`,
     fontSize: 0,
     display: "inline-block",
     ...cssOverride,
   };
 
-  const style = (rand: number): React.CSSProperties => {
+  const style = (rand: number): CSSProperties => {
     return {
       display: "inline-block",
       backgroundColor: color,

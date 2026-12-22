@@ -1,4 +1,5 @@
-import React from "react";
+import { createElement, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { HexColorInput, HexAlphaColorPicker } from "react-colorful";
 
 const PRESETS = ["#36d7b7", "#6366f1", "#ec4899", "#f59e0b", "#22d3ee", "#a3e635", "#f43f5e"];
@@ -9,10 +10,10 @@ interface ColorPickerProps {
 }
 
 function ColorPicker({ color, onChange }: ColorPickerProps) {
-  const [open, setOpen] = React.useState(false);
-  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) return;
 
     function handlePointerDown(event: MouseEvent) {
@@ -41,7 +42,7 @@ function ColorPicker({ color, onChange }: ColorPickerProps) {
             key={preset}
             type="button"
             className={`swatch${preset === color.toLowerCase() ? " is-active" : ""}`}
-            style={{ "--swatch": preset } as React.CSSProperties}
+            style={{ "--swatch": preset } as CSSProperties}
             onClick={() => onChange(preset)}
             aria-label={`Use ${preset}`}
           />

@@ -1,21 +1,22 @@
-import React from "react";
+import { createElement, Fragment, useEffect, useState } from "react";
+import type { ComponentType, ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 
 import { ControlValues, Controls, InstallCommand, SpinnerCard, ThemeToggle } from "./components";
 import * as Spinners from "../src/loaders";
 import "./styles.css";
 
-const loaders = Object.entries(Spinners) as [string, React.ComponentType<any>][];
+const loaders = Object.entries(Spinners) as [string, ComponentType<any>][];
 
 const DEFAULTS: ControlValues = { query: "", color: "#36d7b7", scale: 1, speed: 1 };
 
 /** The controls and the spinner grid. Everything around them is static HTML. */
 function Gallery() {
-  const [values, setValues] = React.useState(DEFAULTS);
+  const [values, setValues] = useState(DEFAULTS);
   const { query, color } = values;
 
   // The chosen spinner color doubles as the page accent.
-  React.useEffect(() => {
+  useEffect(() => {
     document.documentElement.style.setProperty("--accent", color);
   }, [color]);
 
@@ -54,7 +55,7 @@ function Gallery() {
   );
 }
 
-function mount(id: string, element: React.ReactElement) {
+function mount(id: string, element: ReactElement) {
   const node = document.getElementById(id);
 
   if (node) {

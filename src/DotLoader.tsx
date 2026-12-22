@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
@@ -22,7 +23,7 @@ function DotLoader({
   size = 60,
   ...additionalprops
 }: LoaderSizeProps): JSX.Element | null {
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     width: cssValue(size),
@@ -32,7 +33,7 @@ function DotLoader({
     ...cssOverride,
   };
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     const { value, unit } = parseLengthAndUnit(size);
 
     return {

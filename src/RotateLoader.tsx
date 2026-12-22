@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
@@ -23,14 +24,14 @@ function RotateLoader({
 }: LoaderSizeMarginProps): JSX.Element | null {
   const { value, unit } = parseLengthAndUnit(margin);
 
-  const ball: React.CSSProperties = {
+  const ball: CSSProperties = {
     backgroundColor: color,
     width: cssValue(size),
     height: cssValue(size),
     borderRadius: "100%",
   };
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     ...ball,
     display: "inline-block",
     position: "relative",
@@ -39,7 +40,7 @@ function RotateLoader({
     ...cssOverride,
   };
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     const left = (i % 2 ? -1 : 1) * (26 + value);
 
     return {

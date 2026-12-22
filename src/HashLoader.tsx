@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { calculateRgba } from "./helpers/colors";
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
@@ -28,7 +29,7 @@ function HashLoader({
 }: LoaderSizeProps): JSX.Element | null {
   const { value, unit } = parseLengthAndUnit(size);
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     width: cssValue(size),
@@ -64,7 +65,7 @@ function HashLoader({
     `after-${animationId}`
   );
 
-  const style = (i: number): React.CSSProperties => {
+  const style = (i: number): CSSProperties => {
     return {
       position: "absolute",
       top: "50%",

@@ -1,6 +1,7 @@
-import React from "react";
+import { createElement } from "react";
+import type { SVGProps } from "react";
 
-type IconProps = React.SVGProps<SVGSVGElement>;
+type IconProps = SVGProps<SVGSVGElement>;
 
 function Icon({ children, ...props }: IconProps) {
   return (

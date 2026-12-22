@@ -1,6 +1,7 @@
 "use client";
 
-import React, { JSX } from "react";
+import { createElement } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
@@ -30,7 +31,7 @@ function PacmanLoader({
 }: LoaderSizeMarginProps): JSX.Element | null {
   const { value, unit } = parseLengthAndUnit(size);
 
-  const wrapper: React.CSSProperties = {
+  const wrapper: CSSProperties = {
     display: "inherit",
     position: "relative",
     fontSize: ["em", "ex", "ch"].includes(unit) ? undefined : 0,
@@ -47,7 +48,7 @@ function PacmanLoader({
   );
 
   const ballDuration = 1 / speedMultiplier;
-  const ballStyle = (index: number): React.CSSProperties => {
+  const ballStyle = (index: number): CSSProperties => {
     const delay = (-index * ballDuration) / 4;
     return {
       width: `${value / 3}${unit}`,
@@ -68,7 +69,7 @@ function PacmanLoader({
 
   const s2 = `${cssValue(size)} solid ${color}`;
 
-  const pacmanStyle = (i: number): React.CSSProperties => {
+  const pacmanStyle = (i: number): CSSProperties => {
     return {
       width: 0,
       height: 0,
