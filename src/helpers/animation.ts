@@ -1,52 +1,43 @@
-const currentFrames = new Map<string, string>();
-let animationStyleElement: HTMLStyleElement | null = null;
-let animationStyleSheet: CSSStyleSheet | null = null;
+export function keyframes(loaderName: string, frames: string, suffix: string) {
+  return { name: `react-spinners-${loaderName}-${suffix}`, frames };
+}
 
-export const createAnimation = (loaderName: string, frames: string, suffix: string): string => {
-  const animationName = `react-spinners-${loaderName}-${suffix}`;
+export type Animation = ReturnType<typeof keyframes>;
 
-  if (typeof window === "undefined" || !window.document) {
-    return animationName;
-  }
+export function createAnimationSheet() {
+  const currentFrames = new Map<string, string>();
+  let element: HTMLStyleElement | undefined;
 
-  if (
-    !animationStyleElement ||
-    !document.head.contains(animationStyleElement) ||
-    !animationStyleSheet
-  ) {
-    animationStyleElement = document.createElement("style");
-    document.head.appendChild(animationStyleElement);
-    animationStyleSheet = animationStyleElement.sheet;
-    currentFrames.clear();
-  }
+  function insert({ name, frames }: Animation) {
+    if (!element || !document.head.contains(element)) {
+      element = document.createElement("style");
+      document.head.appendChild(element);
+      currentFrames.clear();
+    }
 
-  if (currentFrames.get(animationName) === frames) {
-    return animationName;
-  }
+    const sheet = element.sheet;
+    if (!sheet || currentFrames.get(name) === frames) return;
 
-  if (!animationStyleSheet) {
-    return animationName;
-  }
-
-  // This stylesheet only ever holds keyframe rules inserted below, so an existing
-  // rule for this animation can only be present when the name is already tracked.
-  if (currentFrames.has(animationName)) {
-    for (let i = animationStyleSheet.cssRules.length - 1; i >= 0; i--) {
-      if ((animationStyleSheet.cssRules[i] as CSSKeyframesRule).name === animationName) {
-        animationStyleSheet.deleteRule(i);
-        break;
+    if (currentFrames.has(name)) {
+      for (let i = sheet.cssRules.length - 1; i >= 0; i--) {
+        if ((sheet.cssRules[i] as CSSKeyframesRule).name === name) {
+          sheet.deleteRule(i);
+          break;
+        }
       }
     }
+
+    sheet.insertRule(`@keyframes ${name} { ${frames} }`, sheet.cssRules.length);
+    currentFrames.set(name, frames);
   }
 
-  const keyFrames = `
-    @keyframes ${animationName} {
-      ${frames}
-    }
-  `;
+  return { insert };
+}
 
-  animationStyleSheet.insertRule(keyFrames, animationStyleSheet.cssRules.length);
-  currentFrames.set(animationName, frames);
+const defaultSheet = createAnimationSheet();
 
-  return animationName;
-};
+export function createAnimation(loaderName: string, frames: string, suffix: string) {
+  const animation = keyframes(loaderName, frames, suffix);
+  if (typeof document !== "undefined") defaultSheet.insert(animation);
+  return animation.name;
+}
