@@ -123,6 +123,28 @@ class AwesomeComponent extends Component {
 
 </details>
 
+### Content Security Policy (CSP)
+
+If your Content Security Policy requires a nonce for inline stylesheets, wrap your app in `SpinnersProvider`. Pass the per-response nonce from your CSP style directive.
+
+```tsx
+import { ClipLoader, SpinnersProvider } from "react-spinners";
+
+function App({ nonce }: { nonce: string }) {
+  return (
+    <SpinnersProvider nonce={nonce}>
+      <ClipLoader />
+    </SpinnersProvider>
+  );
+}
+```
+
+The provider sets the nonce on the styles rendered with each spinner and on the shared stylesheet after hydration. Loaders outside the provider continue to use the default stylesheet.
+
+Use the same nonce for the response header, rendered HTML, and hydration. [Generate a fresh nonce for every response](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP#nonces). For statically generated pages, this requires a server or edge layer that can inject the nonce at request time.
+
+This covers animation keyframes only. Your CSP's `style-src-attr` directive still applies to inline style attributes in server-rendered HTML.
+
 ## Available Loaders, PropTypes, and Default Values
 
 Common default props for all loaders:

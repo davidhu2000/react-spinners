@@ -1,22 +1,22 @@
-import { useEffect, useLayoutEffect, useState, type ReactElement } from "react";
-import { createAnimationSheet, keyframes, type Animation } from "./animation";
-
-const sheet = createAnimationSheet();
-const useStyleEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
+import { useContext, useState, type ReactElement } from "react";
+import { keyframes, type Animation } from "./animation";
+import { SheetContext, useStyleEffect } from "./SpinnersProvider";
 
 function AnimationStyles({ animations }: { animations: Animation[] }) {
+  const sheet = useContext(SheetContext);
   const [mounted, setMounted] = useState(false);
 
   useStyleEffect(() => {
     animations.forEach(sheet.insert);
     setMounted(true);
-  }, [animations]);
+  }, [animations, sheet]);
 
   // A streamed Suspense fallback can be visible without ever mounting on the client.
   if (mounted) return null;
 
+  // Browsers hide the nonce attribute from React during hydration.
   return (
-    <style>
+    <style nonce={sheet.nonce} suppressHydrationWarning={!!sheet.nonce}>
       {animations.map(({ name, frames }) => `@keyframes ${name} { ${frames} }`).join("")}
     </style>
   );
