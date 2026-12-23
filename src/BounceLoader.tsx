@@ -4,23 +4,22 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const bounce = createAnimation(
-  "BounceLoader",
-  "0% {transform: scale(0)} 50% {transform: scale(1.0)} 100% {transform: scale(0)}",
-  "bounce"
-);
-
-function BounceLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 60,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, bounce);
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 60,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const bounce = keyframes(
+    "0% {transform: scale(0)} 50% {transform: scale(1.0)} 100% {transform: scale(0)}",
+    "bounce"
+  );
 
   const style = (i: number): CSSProperties => {
     const animationTiming = i === 1 ? `${1 / speedMultiplier}s` : "0s";
@@ -33,7 +32,7 @@ function BounceLoader({
       opacity: 0.6,
       top: 0,
       left: 0,
-      animation: `${bounce.name} ${2.1 / speedMultiplier}s ${animationTiming} infinite ease-in-out both`,
+      animation: `${bounce} ${2.1 / speedMultiplier}s ${animationTiming} infinite ease-in-out both`,
     };
   };
 
@@ -45,10 +44,6 @@ function BounceLoader({
     ...cssOverride,
   };
 
-  if (!loading) {
-    return null;
-  }
-
   return (
     <span style={wrapper} {...additionalprops}>
       <span style={style(1)} />
@@ -57,4 +52,4 @@ function BounceLoader({
   );
 }
 
-export default BounceLoader;
+export default createLoader("BounceLoader", render);

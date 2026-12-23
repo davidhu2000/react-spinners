@@ -4,23 +4,22 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const circle = createAnimation(
-  "CircleLoader",
-  "0% {transform: rotate(0deg)} 50% {transform: rotate(180deg)} 100% {transform: rotate(360deg)}",
-  "circle"
-);
-
-function CircleLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 50,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, circle);
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 50,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const circle = keyframes(
+    "0% {transform: rotate(0deg)} 50% {transform: rotate(180deg)} 100% {transform: rotate(360deg)}",
+    "circle"
+  );
 
   const wrapper: CSSProperties = {
     display: "inherit",
@@ -45,13 +44,9 @@ function CircleLoader({
       transition: "2s",
       top: `${i * 0.7 * 2.5}%`,
       left: `${i * 0.35 * 2.5}%`,
-      animation: `${circle.name} ${1 / speedMultiplier}s ${(i * 0.2) / speedMultiplier}s infinite linear`,
+      animation: `${circle} ${1 / speedMultiplier}s ${(i * 0.2) / speedMultiplier}s infinite linear`,
     };
   };
-
-  if (!loading) {
-    return null;
-  }
 
   return (
     <span style={wrapper} {...additionalprops}>
@@ -64,4 +59,4 @@ function CircleLoader({
   );
 }
 
-export default CircleLoader;
+export default createLoader("CircleLoader", render);

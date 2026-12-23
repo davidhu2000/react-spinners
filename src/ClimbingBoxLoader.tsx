@@ -4,11 +4,20 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const climbingBox = createAnimation(
-  "ClimbingBoxLoader",
-  `0% {transform:translate(0, -1em) rotate(-45deg)}
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 15,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const climbingBox = keyframes(
+    `0% {transform:translate(0, -1em) rotate(-45deg)}
   5% {transform:translate(0, -1em) rotate(-50deg)}
   20% {transform:translate(1em, -2em) rotate(47deg)}
   25% {transform:translate(1em, -2em) rotate(45deg)}
@@ -19,18 +28,8 @@ const climbingBox = createAnimation(
   70% {transform:translate(3em, -4em) rotate(217deg)}
   75% {transform:translate(3em, -4em) rotate(220deg)}
   100% {transform:translate(0, -1em) rotate(-225deg)}`,
-  "climbingBox"
-);
-
-function ClimbingBoxLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 15,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, climbingBox);
+    "climbingBox"
+  );
 
   const container: CSSProperties = {
     display: "inherit",
@@ -62,7 +61,7 @@ function ClimbingBoxLoader({
     border: `0.25em solid ${color}`,
     transform: "translate(0, -1em) rotate(-45deg)",
     animationFillMode: "both",
-    animation: `${climbingBox.name} ${2.5 / speedMultiplier}s infinite cubic-bezier(0.79, 0, 0.47, 0.97)`,
+    animation: `${climbingBox} ${2.5 / speedMultiplier}s infinite cubic-bezier(0.79, 0, 0.47, 0.97)`,
   };
 
   const hill: CSSProperties = {
@@ -75,10 +74,6 @@ function ClimbingBoxLoader({
     transform: "rotate(45deg)",
   };
 
-  if (!loading) {
-    return null;
-  }
-
   return (
     <span style={container} {...additionalprops}>
       <span style={wrapper}>
@@ -89,4 +84,4 @@ function ClimbingBoxLoader({
   );
 }
 
-export default ClimbingBoxLoader;
+export default createLoader("ClimbingBoxLoader", render);

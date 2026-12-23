@@ -4,19 +4,19 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const moon = createAnimation("MoonLoader", "100% {transform: rotate(360deg)}", "moon");
-
-function MoonLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 60,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, moon);
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 60,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const moon = keyframes("100% {transform: rotate(360deg)}", "moon");
 
   const { value, unit } = parseLengthAndUnit(size);
   const moonSize = Math.round(value / 7);
@@ -26,7 +26,7 @@ function MoonLoader({
     position: "relative",
     width: `${`${value + moonSize * 2}${unit}`}`,
     height: `${`${value + moonSize * 2}${unit}`}`,
-    animation: `${moon.name} ${0.6 / speedMultiplier}s 0s infinite linear`,
+    animation: `${moon} ${0.6 / speedMultiplier}s 0s infinite linear`,
     animationFillMode: "forwards",
     ...cssOverride,
   };
@@ -45,7 +45,7 @@ function MoonLoader({
     opacity: "0.8",
     position: "absolute",
     top: `${`${value / 2 - moonSize / 2}${unit}`}`,
-    animation: `${moon.name} ${0.6 / speedMultiplier}s 0s infinite linear`,
+    animation: `${moon} ${0.6 / speedMultiplier}s 0s infinite linear`,
     animationFillMode: "forwards",
   };
 
@@ -57,10 +57,6 @@ function MoonLoader({
     position: "absolute",
   };
 
-  if (!loading) {
-    return null;
-  }
-
   return (
     <span style={wrapper} {...additionalprops}>
       <span style={ball} />
@@ -69,4 +65,4 @@ function MoonLoader({
   );
 }
 
-export default MoonLoader;
+export default createLoader("MoonLoader", render);

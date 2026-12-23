@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 import { LoaderSizeProps } from "./helpers/props";
 import { cssValue } from "./helpers/unitConverter";
 
@@ -17,32 +17,26 @@ const paths = [
   [[0, 3, 1], [6, 3, 1], [7, 3, 0], [8, 2, 0], [9, 2, 1], [12, 2, 1]],
 ];
 
-const slides = paths.map((path, index) =>
-  createAnimation(
-    "SlidingSquaresLoader",
-    path
-      .map(
-        ([step, x, y]) =>
-          `${(step / 12) * 100}% { transform: translate(${x * 100}%, ${y * 100}%) scale(0.86) }`
-      )
-      .join(" "),
-    `slide-${index}`
-  )
+const frames = paths.map((path) =>
+  path
+    .map(
+      ([step, x, y]) =>
+        `${(step / 12) * 100}% { transform: translate(${x * 100}%, ${y * 100}%) scale(0.86) }`
+    )
+    .join(" ")
 );
 
-function SlidingSquaresLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 80,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, ...slides);
-
-  if (!loading) {
-    return null;
-  }
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 80,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const slides = frames.map((frame, index) => keyframes(frame, `slide-${index}`));
 
   const wrapper: CSSProperties = {
     display: "inline-block",
@@ -66,10 +60,10 @@ function SlidingSquaresLoader({
     <span style={wrapper} {...additionalprops}>
       {slides.map((slide) => (
         <span
-          key={slide.name}
+          key={slide}
           style={{
             ...square,
-            animation: `${slide.name} ${2.4 / speedMultiplier}s ease-in-out infinite`,
+            animation: `${slide} ${2.4 / speedMultiplier}s ease-in-out infinite`,
           }}
         />
       ))}
@@ -77,4 +71,4 @@ function SlidingSquaresLoader({
   );
 }
 
-export default SlidingSquaresLoader;
+export default createLoader("SlidingSquaresLoader", render);

@@ -4,69 +4,63 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
 // 1.5 4.5 7.5
 const distance = [1, 3, 5];
 
-const propagate = [
-  createAnimation(
-    "PropagateLoader",
-    `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 15,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const propagate = [
+    keyframes(
+      `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
     50% {transform: translateX(-${distance[1]}rem) scale(0.6)}
     75% {transform: translateX(-${distance[2]}rem) scale(0.5)}
     95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-0"
-  ),
-  createAnimation(
-    "PropagateLoader",
-    `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
+      "propogate-0"
+    ),
+    keyframes(
+      `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
     50% {transform: translateX(-${distance[1]}rem) scale(0.6)}
     75% {transform: translateX(-${distance[1]}rem) scale(0.6)}
     95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-1"
-  ),
-  createAnimation(
-    "PropagateLoader",
-    `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
+      "propogate-1"
+    ),
+    keyframes(
+      `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
     75% {transform: translateX(-${distance[0]}rem) scale(0.75)}
     95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-2"
-  ),
-  createAnimation(
-    "PropagateLoader",
-    `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
+      "propogate-2"
+    ),
+    keyframes(
+      `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
     75% {transform: translateX(${distance[0]}rem) scale(0.75)}
     95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-3"
-  ),
-  createAnimation(
-    "PropagateLoader",
-    `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
+      "propogate-3"
+    ),
+    keyframes(
+      `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
     50% {transform: translateX(${distance[1]}rem) scale(0.6)}
     75% {transform: translateX(${distance[1]}rem) scale(0.6)}
     95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-4"
-  ),
-  createAnimation(
-    "PropagateLoader",
-    `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
+      "propogate-4"
+    ),
+    keyframes(
+      `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
     50% {transform: translateX(${distance[1]}rem) scale(0.6)}
     75% {transform: translateX(${distance[2]}rem) scale(0.5)}
     95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-5"
-  ),
-];
-
-function PropagateLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 15,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, ...propagate);
+      "propogate-5"
+    ),
+  ];
 
   const { value, unit } = parseLengthAndUnit(size);
 
@@ -84,14 +78,10 @@ function PropagateLoader({
       height: `${value}${unit}`,
       background: color,
       borderRadius: "50%",
-      animation: `${propagate[i].name} ${1.5 / speedMultiplier}s infinite`,
+      animation: `${propagate[i]} ${1.5 / speedMultiplier}s infinite`,
       animationFillMode: "forwards",
     };
   };
-
-  if (!loading) {
-    return null;
-  }
 
   return (
     <span style={wrapper} {...additionalprops}>
@@ -105,4 +95,4 @@ function PropagateLoader({
   );
 }
 
-export default PropagateLoader;
+export default createLoader("PropagateLoader", render);

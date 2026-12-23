@@ -4,19 +4,19 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const rotate = createAnimation("ClockLoader", "100% { transform: rotate(360deg) }", "rotate");
-
-function ClockLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 50,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, rotate);
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 50,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const rotate = keyframes("100% { transform: rotate(360deg) }", "rotate");
 
   const { value, unit } = parseLengthAndUnit(size);
 
@@ -39,7 +39,7 @@ function ClockLoader({
     top: `${value / 2 - 1}px`,
     left: `${value / 2 - 1}px`,
     transformOrigin: "1px 1px",
-    animation: `${rotate.name} ${8 / speedMultiplier}s linear infinite`,
+    animation: `${rotate} ${8 / speedMultiplier}s linear infinite`,
   };
 
   const hour: CSSProperties = {
@@ -50,12 +50,8 @@ function ClockLoader({
     top: `${value / 2 - 1}px`,
     left: `${value / 2 - 1}px`,
     transformOrigin: "1px 1px",
-    animation: `${rotate.name} ${2 / speedMultiplier}s linear infinite`,
+    animation: `${rotate} ${2 / speedMultiplier}s linear infinite`,
   };
-
-  if (!loading) {
-    return null;
-  }
 
   return (
     <span style={wrapper} {...additionalprops}>
@@ -65,4 +61,4 @@ function ClockLoader({
   );
 }
 
-export default ClockLoader;
+export default createLoader("ClockLoader", render);

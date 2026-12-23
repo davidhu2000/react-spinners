@@ -4,22 +4,22 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const fade = createAnimation("FadeLoader", "50% {opacity: 0.3} 100% {opacity: 1}", "fade");
-
-function FadeLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  height = 15,
-  width = 5,
-  radius = 2,
-  margin = 2,
-  ...additionalprops
-}: LoaderHeightWidthRadiusProps) {
-  useAnimations(loading, fade);
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    height = 15,
+    width = 5,
+    radius = 2,
+    margin = 2,
+    ...additionalprops
+  }: LoaderHeightWidthRadiusProps,
+  keyframes: Keyframes
+) {
+  const fade = keyframes("50% {opacity: 0.3} 100% {opacity: 1}", "fade");
 
   const { value } = parseLengthAndUnit(margin);
   const radiusValue = value + 18;
@@ -46,7 +46,7 @@ function FadeLoader({
       borderRadius: cssValue(radius),
       transition: "2s",
       animationFillMode: "both",
-      animation: `${fade.name} ${1.2 / speedMultiplier}s ${i * 0.12}s infinite ease-in-out`,
+      animation: `${fade} ${1.2 / speedMultiplier}s ${i * 0.12}s infinite ease-in-out`,
     };
   };
 
@@ -97,10 +97,6 @@ function FadeLoader({
     transform: "rotate(45deg)",
   };
 
-  if (!loading) {
-    return null;
-  }
-
   return (
     <span style={wrapper} {...additionalprops}>
       <span style={a} />
@@ -115,4 +111,4 @@ function FadeLoader({
   );
 }
 
-export default FadeLoader;
+export default createLoader("FadeLoader", render);

@@ -4,22 +4,22 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const puff = [
-  createAnimation("PuffLoader", "0% {transform: scale(0)} 100% {transform: scale(1.0)}", "puff-1"),
-  createAnimation("PuffLoader", "0% {opacity: 1} 100% {opacity: 0}", "puff-2"),
-];
-
-function PuffLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 60,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, ...puff);
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 60,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const puff = [
+    keyframes("0% {transform: scale(0)} 100% {transform: scale(1.0)}", "puff-1"),
+    keyframes("0% {opacity: 1} 100% {opacity: 0}", "puff-2"),
+  ];
 
   const wrapper: CSSProperties = {
     display: "inherit",
@@ -40,7 +40,7 @@ function PuffLoader({
       top: "0",
       left: "0",
       animationFillMode: "both",
-      animation: `${puff[0].name}, ${puff[1].name}`,
+      animation: `${puff[0]}, ${puff[1]}`,
       animationDuration: `${2 / speedMultiplier}s`,
       animationIterationCount: "infinite",
       animationTimingFunction:
@@ -48,10 +48,6 @@ function PuffLoader({
       animationDelay: i === 1 ? "-1s" : "0s",
     };
   };
-
-  if (!loading) {
-    return null;
-  }
 
   return (
     <span style={wrapper} {...additionalprops}>
@@ -61,4 +57,4 @@ function PuffLoader({
   );
 }
 
-export default PuffLoader;
+export default createLoader("PuffLoader", render);

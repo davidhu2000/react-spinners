@@ -4,25 +4,21 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const rotate = createAnimation("DotLoader", "100% {transform: rotate(360deg)}", "rotate");
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 60,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const rotate = keyframes("100% {transform: rotate(360deg)}", "rotate");
 
-const bounce = createAnimation(
-  "DotLoader",
-  "0%, 100% {transform: scale(0)} 50% {transform: scale(1.0)}",
-  "bounce"
-);
-
-function DotLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 60,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, rotate, bounce);
+  const bounce = keyframes("0%, 100% {transform: scale(0)} 50% {transform: scale(1.0)}", "bounce");
 
   const wrapper: CSSProperties = {
     display: "inherit",
@@ -30,7 +26,7 @@ function DotLoader({
     width: cssValue(size),
     height: cssValue(size),
     animationFillMode: "forwards",
-    animation: `${rotate.name} ${2 / speedMultiplier}s 0s infinite linear`,
+    animation: `${rotate} ${2 / speedMultiplier}s 0s infinite linear`,
     ...cssOverride,
   };
 
@@ -46,13 +42,9 @@ function DotLoader({
       backgroundColor: color,
       borderRadius: "100%",
       animationFillMode: "forwards",
-      animation: `${bounce.name} ${2 / speedMultiplier}s ${i === 2 ? "1s" : "0s"} infinite linear`,
+      animation: `${bounce} ${2 / speedMultiplier}s ${i === 2 ? "1s" : "0s"} infinite linear`,
     };
   };
-
-  if (!loading) {
-    return null;
-  }
 
   return (
     <span style={wrapper} {...additionalprops}>
@@ -62,4 +54,4 @@ function DotLoader({
   );
 }
 
-export default DotLoader;
+export default createLoader("DotLoader", render);

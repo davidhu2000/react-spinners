@@ -4,27 +4,26 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const scale = createAnimation(
-  "ScaleLoader",
-  "0% {transform: scaley(1.0)} 50% {transform: scaley(0.4)} 100% {transform: scaley(1.0)}",
-  "scale"
-);
-
-function ScaleLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  height = 35,
-  width = 4,
-  radius = 2,
-  margin = 2,
-  barCount = 5,
-  ...additionalprops
-}: LoaderHeightWidthRadiusProps & { barCount?: number }) {
-  useAnimations(loading, scale);
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    height = 35,
+    width = 4,
+    radius = 2,
+    margin = 2,
+    barCount = 5,
+    ...additionalprops
+  }: LoaderHeightWidthRadiusProps & { barCount?: number },
+  keyframes: Keyframes
+) {
+  const scale = keyframes(
+    "0% {transform: scaley(1.0)} 50% {transform: scaley(0.4)} 100% {transform: scaley(1.0)}",
+    "scale"
+  );
 
   const wrapper: CSSProperties = {
     display: "inherit",
@@ -39,14 +38,10 @@ function ScaleLoader({
       margin: cssValue(margin),
       borderRadius: cssValue(radius),
       display: "inline-block",
-      animation: `${scale.name} ${1 / speedMultiplier}s ${i * 0.1}s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
+      animation: `${scale} ${1 / speedMultiplier}s ${i * 0.1}s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
       animationFillMode: "both",
     };
   };
-
-  if (!loading) {
-    return null;
-  }
 
   return (
     <span style={wrapper} {...additionalprops}>
@@ -57,4 +52,4 @@ function ScaleLoader({
   );
 }
 
-export default ScaleLoader;
+export default createLoader("ScaleLoader", render);

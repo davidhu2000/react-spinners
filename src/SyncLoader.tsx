@@ -3,27 +3,26 @@
 import type { CSSProperties } from "react";
 
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 import { cssValue } from "./helpers/unitConverter";
 
-const sync = createAnimation(
-  "SyncLoader",
-  `33% {transform: translateY(10px)}
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 15,
+    margin = 2,
+    ...additionalprops
+  }: LoaderSizeMarginProps,
+  keyframes: Keyframes
+) {
+  const sync = keyframes(
+    `33% {transform: translateY(10px)}
   66% {transform: translateY(-10px)}
   100% {transform: translateY(0)}`,
-  "sync"
-);
-
-function SyncLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 15,
-  margin = 2,
-  ...additionalprops
-}: LoaderSizeMarginProps) {
-  useAnimations(loading, sync);
+    "sync"
+  );
 
   const wrapper: CSSProperties = {
     display: "inherit",
@@ -38,14 +37,10 @@ function SyncLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       display: "inline-block",
-      animation: `${sync.name} ${0.6 / speedMultiplier}s ${i * 0.07}s infinite ease-in-out`,
+      animation: `${sync} ${0.6 / speedMultiplier}s ${i * 0.07}s infinite ease-in-out`,
       animationFillMode: "both",
     };
   };
-
-  if (!loading) {
-    return null;
-  }
 
   return (
     <span style={wrapper} {...additionalprops}>
@@ -56,4 +51,4 @@ function SyncLoader({
   );
 }
 
-export default SyncLoader;
+export default createLoader("SyncLoader", render);

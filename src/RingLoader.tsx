@@ -4,29 +4,27 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, useAnimations } from "./helpers/animation";
+import { createLoader, type Keyframes } from "./helpers/createLoader";
 
-const right = createAnimation(
-  "RingLoader",
-  "0% {transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg)} 100% {transform: rotateX(180deg) rotateY(360deg) rotateZ(360deg)}",
-  "right"
-);
+function render(
+  {
+    color = "#000000",
+    speedMultiplier = 1,
+    cssOverride = {},
+    size = 60,
+    ...additionalprops
+  }: LoaderSizeProps,
+  keyframes: Keyframes
+) {
+  const right = keyframes(
+    "0% {transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg)} 100% {transform: rotateX(180deg) rotateY(360deg) rotateZ(360deg)}",
+    "right"
+  );
 
-const left = createAnimation(
-  "RingLoader",
-  "0% {transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg)} 100% {transform: rotateX(360deg) rotateY(180deg) rotateZ(360deg)}",
-  "left"
-);
-
-function RingLoader({
-  loading = true,
-  color = "#000000",
-  speedMultiplier = 1,
-  cssOverride = {},
-  size = 60,
-  ...additionalprops
-}: LoaderSizeProps) {
-  useAnimations(loading, right, left);
+  const left = keyframes(
+    "0% {transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg)} 100% {transform: rotateX(360deg) rotateY(180deg) rotateZ(360deg)}",
+    "left"
+  );
 
   const { value, unit } = parseLengthAndUnit(size);
 
@@ -50,13 +48,9 @@ function RingLoader({
       borderRadius: "100%",
       animationFillMode: "forwards",
       perspective: "800px",
-      animation: `${i === 1 ? right.name : left.name} ${2 / speedMultiplier}s 0s infinite linear`,
+      animation: `${i === 1 ? right : left} ${2 / speedMultiplier}s 0s infinite linear`,
     };
   };
-
-  if (!loading) {
-    return null;
-  }
 
   return (
     <span style={wrapper} {...additionalprops}>
@@ -66,4 +60,4 @@ function RingLoader({
   );
 }
 
-export default RingLoader;
+export default createLoader("RingLoader", render);
