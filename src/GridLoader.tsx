@@ -12,7 +12,8 @@ const grid = createAnimation(
   "grid"
 );
 
-const random = (top: number): number => Math.random() * top;
+// Keep the staggered timing identical on the server and during hydration.
+const offsets = [0.36, 0.07, 0.82, 0.51, 0.93, 0.18, 0.65, 0.26, 0.74];
 
 function GridLoader({
   loading = true,
@@ -38,7 +39,7 @@ function GridLoader({
     ...cssOverride,
   };
 
-  const style = (rand: number): CSSProperties => {
+  const style = (offset: number): CSSProperties => {
     return {
       display: "inline-block",
       backgroundColor: color,
@@ -47,7 +48,7 @@ function GridLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       animationFillMode: "both",
-      animation: `${grid.name} ${(rand / 100 + 0.6) / speedMultiplier}s ${rand / 100 - 0.2}s infinite ease`,
+      animation: `${grid.name} ${(offset + 0.6) / speedMultiplier}s ${offset - 0.2}s infinite ease`,
     };
   };
 
@@ -65,15 +66,9 @@ function GridLoader({
         }
       }}
     >
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
+      {offsets.map((offset) => (
+        <span key={offset} style={style(offset)} />
+      ))}
     </span>
   );
 }
