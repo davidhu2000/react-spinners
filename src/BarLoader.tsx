@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 import { LoaderHeightWidthProps } from "./helpers/props";
 import { calculateRgba } from "./helpers/colors";
 
@@ -50,7 +50,7 @@ function BarLoader({
       borderRadius: 2,
       willChange: "left, right",
       animationFillMode: "forwards",
-      animation: `${i === 1 ? long : short} ${2.1 / speedMultiplier}s ${i === 2 ? `${1.15 / speedMultiplier}s` : ""} ${
+      animation: `${(i === 1 ? long : short).name} ${2.1 / speedMultiplier}s ${i === 2 ? `${1.15 / speedMultiplier}s` : ""} ${
         i === 1 ? "cubic-bezier(0.65, 0.815, 0.735, 0.395)" : "cubic-bezier(0.165, 0.84, 0.44, 1)"
       } infinite`,
     };
@@ -61,10 +61,13 @@ function BarLoader({
   }
 
   return (
-    <span style={wrapper} {...additionalprops}>
-      <span style={style(1)} />
-      <span style={style(2)} />
-    </span>
+    <>
+      <span style={wrapper} {...additionalprops}>
+        <span style={style(1)} />
+        <span style={style(2)} />
+      </span>
+      <Keyframes animations={[long, short]} />
+    </>
   );
 }
 

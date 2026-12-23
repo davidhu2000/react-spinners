@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 
 const rotate = createAnimation(
   "RotateLoader",
@@ -35,7 +35,7 @@ function RotateLoader({
     display: "inline-block",
     position: "relative",
     animationFillMode: "both",
-    animation: `${rotate} ${1 / speedMultiplier}s 0s infinite cubic-bezier(0.7, -0.13, 0.22, 0.86)`,
+    animation: `${rotate.name} ${1 / speedMultiplier}s 0s infinite cubic-bezier(0.7, -0.13, 0.22, 0.86)`,
     ...cssOverride,
   };
 
@@ -55,10 +55,13 @@ function RotateLoader({
   }
 
   return (
-    <span style={wrapper} {...additionalprops}>
-      <span style={{ ...ball, ...style(1) }} />
-      <span style={{ ...ball, ...style(2) }} />
-    </span>
+    <>
+      <span style={wrapper} {...additionalprops}>
+        <span style={{ ...ball, ...style(1) }} />
+        <span style={{ ...ball, ...style(2) }} />
+      </span>
+      <Keyframes animations={[rotate]} />
+    </>
   );
 }
 

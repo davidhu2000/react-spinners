@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 
 const rotate = createAnimation("ClockLoader", "100% { transform: rotate(360deg) }", "rotate");
 
@@ -37,7 +37,7 @@ function ClockLoader({
     top: `${value / 2 - 1}px`,
     left: `${value / 2 - 1}px`,
     transformOrigin: "1px 1px",
-    animation: `${rotate} ${8 / speedMultiplier}s linear infinite`,
+    animation: `${rotate.name} ${8 / speedMultiplier}s linear infinite`,
   };
 
   const hour: CSSProperties = {
@@ -48,7 +48,7 @@ function ClockLoader({
     top: `${value / 2 - 1}px`,
     left: `${value / 2 - 1}px`,
     transformOrigin: "1px 1px",
-    animation: `${rotate} ${2 / speedMultiplier}s linear infinite`,
+    animation: `${rotate.name} ${2 / speedMultiplier}s linear infinite`,
   };
 
   if (!loading) {
@@ -56,10 +56,13 @@ function ClockLoader({
   }
 
   return (
-    <span style={wrapper} {...additionalprops}>
-      <span style={hour} />
-      <span style={minute} />
-    </span>
+    <>
+      <span style={wrapper} {...additionalprops}>
+        <span style={hour} />
+        <span style={minute} />
+      </span>
+      <Keyframes animations={[rotate]} />
+    </>
   );
 }
 

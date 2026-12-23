@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 
 const grid = createAnimation(
   "GridLoader",
@@ -45,7 +45,7 @@ function GridLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       animationFillMode: "both",
-      animation: `${grid} ${(rand / 100 + 0.6) / speedMultiplier}s ${rand / 100 - 0.2}s infinite ease`,
+      animation: `${grid.name} ${(rand / 100 + 0.6) / speedMultiplier}s ${rand / 100 - 0.2}s infinite ease`,
     };
   };
 
@@ -54,25 +54,28 @@ function GridLoader({
   }
 
   return (
-    <span
-      style={wrapper}
-      {...additionalprops}
-      ref={(node) => {
-        if (node) {
-          node.style.setProperty("width", `${width}${sizeWithUnit.unit}`, "important");
-        }
-      }}
-    >
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-    </span>
+    <>
+      <span
+        style={wrapper}
+        {...additionalprops}
+        ref={(node) => {
+          if (node) {
+            node.style.setProperty("width", `${width}${sizeWithUnit.unit}`, "important");
+          }
+        }}
+      >
+        <span style={style(random(100))} />
+        <span style={style(random(100))} />
+        <span style={style(random(100))} />
+        <span style={style(random(100))} />
+        <span style={style(random(100))} />
+        <span style={style(random(100))} />
+        <span style={style(random(100))} />
+        <span style={style(random(100))} />
+        <span style={style(random(100))} />
+      </span>
+      <Keyframes animations={[grid]} />
+    </>
   );
 }
 

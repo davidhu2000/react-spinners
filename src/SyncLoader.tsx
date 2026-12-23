@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 import { cssValue } from "./helpers/unitConverter";
 
 const sync = createAnimation(
@@ -36,7 +36,7 @@ function SyncLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       display: "inline-block",
-      animation: `${sync} ${0.6 / speedMultiplier}s ${i * 0.07}s infinite ease-in-out`,
+      animation: `${sync.name} ${0.6 / speedMultiplier}s ${i * 0.07}s infinite ease-in-out`,
       animationFillMode: "both",
     };
   };
@@ -46,11 +46,14 @@ function SyncLoader({
   }
 
   return (
-    <span style={wrapper} {...additionalprops}>
-      <span style={style(1)} />
-      <span style={style(2)} />
-      <span style={style(3)} />
-    </span>
+    <>
+      <span style={wrapper} {...additionalprops}>
+        <span style={style(1)} />
+        <span style={style(2)} />
+        <span style={style(3)} />
+      </span>
+      <Keyframes animations={[sync]} />
+    </>
   );
 }
 

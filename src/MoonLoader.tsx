@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 
 const moon = createAnimation("MoonLoader", "100% {transform: rotate(360deg)}", "moon");
 
@@ -24,7 +24,7 @@ function MoonLoader({
     position: "relative",
     width: `${`${value + moonSize * 2}${unit}`}`,
     height: `${`${value + moonSize * 2}${unit}`}`,
-    animation: `${moon} ${0.6 / speedMultiplier}s 0s infinite linear`,
+    animation: `${moon.name} ${0.6 / speedMultiplier}s 0s infinite linear`,
     animationFillMode: "forwards",
     ...cssOverride,
   };
@@ -43,7 +43,7 @@ function MoonLoader({
     opacity: "0.8",
     position: "absolute",
     top: `${`${value / 2 - moonSize / 2}${unit}`}`,
-    animation: `${moon} ${0.6 / speedMultiplier}s 0s infinite linear`,
+    animation: `${moon.name} ${0.6 / speedMultiplier}s 0s infinite linear`,
     animationFillMode: "forwards",
   };
 
@@ -60,10 +60,13 @@ function MoonLoader({
   }
 
   return (
-    <span style={wrapper} {...additionalprops}>
-      <span style={ball} />
-      <span style={circle} />
-    </span>
+    <>
+      <span style={wrapper} {...additionalprops}>
+        <span style={ball} />
+        <span style={circle} />
+      </span>
+      <Keyframes animations={[moon]} />
+    </>
   );
 }
 

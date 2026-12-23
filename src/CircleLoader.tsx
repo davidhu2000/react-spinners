@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 
 const circle = createAnimation(
   "CircleLoader",
@@ -43,7 +43,7 @@ function CircleLoader({
       transition: "2s",
       top: `${i * 0.7 * 2.5}%`,
       left: `${i * 0.35 * 2.5}%`,
-      animation: `${circle} ${1 / speedMultiplier}s ${(i * 0.2) / speedMultiplier}s infinite linear`,
+      animation: `${circle.name} ${1 / speedMultiplier}s ${(i * 0.2) / speedMultiplier}s infinite linear`,
     };
   };
 
@@ -52,13 +52,16 @@ function CircleLoader({
   }
 
   return (
-    <span style={wrapper} {...additionalprops}>
-      <span style={style(0)} />
-      <span style={style(1)} />
-      <span style={style(2)} />
-      <span style={style(3)} />
-      <span style={style(4)} />
-    </span>
+    <>
+      <span style={wrapper} {...additionalprops}>
+        <span style={style(0)} />
+        <span style={style(1)} />
+        <span style={style(2)} />
+        <span style={style(3)} />
+        <span style={style(4)} />
+      </span>
+      <Keyframes animations={[circle]} />
+    </>
   );
 }
 

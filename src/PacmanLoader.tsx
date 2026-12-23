@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 
 const pacman = [
   createAnimation(
@@ -19,6 +19,13 @@ const pacman = [
   ),
 ];
 
+const ball = createAnimation(
+  "PacmanLoader",
+  `75% {opacity: 0.7}
+    100% {transform: translate(var(--pacman-offset))}`,
+  "ball"
+);
+
 function PacmanLoader({
   loading = true,
   color = "#000000",
@@ -30,21 +37,15 @@ function PacmanLoader({
 }: LoaderSizeMarginProps) {
   const { value, unit } = parseLengthAndUnit(size);
 
-  const wrapper: CSSProperties = {
+  const wrapper = {
+    "--pacman-offset": `${-4 * value}${unit}, ${-value / 4}${unit}`,
     display: "inherit",
     position: "relative",
     fontSize: ["em", "ex", "ch"].includes(unit) ? undefined : 0,
     height: `${value * 2}${unit}`,
     width: `${value * 2}${unit}`,
     ...cssOverride,
-  };
-
-  const ball = createAnimation(
-    "PacmanLoader",
-    `75% {opacity: 0.7}
-    100% {transform: translate(${`${-4 * value}${unit}`}, ${`${-value / 4}${unit}`})}`,
-    "ball"
-  );
+  } as CSSProperties;
 
   const ballDuration = 1 / speedMultiplier;
   const ballStyle = (index: number): CSSProperties => {
@@ -59,7 +60,7 @@ function PacmanLoader({
       position: "absolute",
       top: `${value}${unit}`,
       left: `${value * 4}${unit}`,
-      animation: `${ball} ${ballDuration}s ${delay}s infinite linear`,
+      animation: `${ball.name} ${ballDuration}s ${delay}s infinite linear`,
       animationFillMode: "both",
     };
   };
@@ -78,7 +79,7 @@ function PacmanLoader({
       borderBottom: i === 0 ? s2 : s1,
       borderRadius: cssValue(size),
       position: "absolute",
-      animation: `${pacman[i]} ${0.8 / speedMultiplier}s infinite ease-in-out`,
+      animation: `${pacman[i].name} ${0.8 / speedMultiplier}s infinite ease-in-out`,
       animationFillMode: "both",
     };
   };
@@ -91,14 +92,17 @@ function PacmanLoader({
   }
 
   return (
-    <span style={wrapper} {...additionalprops}>
-      <span style={pac} />
-      <span style={man} />
-      <span style={ballStyle(0)} />
-      <span style={ballStyle(1)} />
-      <span style={ballStyle(2)} />
-      <span style={ballStyle(3)} />
-    </span>
+    <>
+      <span style={wrapper} {...additionalprops}>
+        <span style={pac} />
+        <span style={man} />
+        <span style={ballStyle(0)} />
+        <span style={ballStyle(1)} />
+        <span style={ballStyle(2)} />
+        <span style={ballStyle(3)} />
+      </span>
+      <Keyframes animations={[...pacman, ball]} />
+    </>
   );
 }
 

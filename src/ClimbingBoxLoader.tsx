@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { createAnimation, Keyframes } from "./helpers/animation";
 
 const climbingBox = createAnimation(
   "ClimbingBoxLoader",
@@ -60,7 +60,7 @@ function ClimbingBoxLoader({
     border: `0.25em solid ${color}`,
     transform: "translate(0, -1em) rotate(-45deg)",
     animationFillMode: "both",
-    animation: `${climbingBox} ${2.5 / speedMultiplier}s infinite cubic-bezier(0.79, 0, 0.47, 0.97)`,
+    animation: `${climbingBox.name} ${2.5 / speedMultiplier}s infinite cubic-bezier(0.79, 0, 0.47, 0.97)`,
   };
 
   const hill: CSSProperties = {
@@ -78,12 +78,15 @@ function ClimbingBoxLoader({
   }
 
   return (
-    <span style={container} {...additionalprops}>
-      <span style={wrapper}>
-        <span style={style} />
-        <span style={hill} />
+    <>
+      <span style={container} {...additionalprops}>
+        <span style={wrapper}>
+          <span style={style} />
+          <span style={hill} />
+        </span>
       </span>
-    </span>
+      <Keyframes animations={[climbingBox]} />
+    </>
   );
 }
 
