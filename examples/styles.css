@@ -547,6 +547,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
@@ -596,7 +597,15 @@ input[type="range"]::-moz-range-thumb {
   color: var(--accent);
 }
 
+/* Makes the whole card open the loader. */
+.card-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .card .icon-button {
+  z-index: 1;
   flex-shrink: 0;
   opacity: 0;
 }
@@ -611,6 +620,96 @@ input[type="range"]::-moz-range-thumb {
   padding: 80px 0;
   text-align: center;
   color: var(--text-muted);
+}
+
+/* --------------------------------- viewer --------------------------------- */
+
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template: auto 1fr / 1fr 340px;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.viewer-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.viewer-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.viewer-stage {
+  height: auto;
+}
+
+.viewer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.viewer-panel .control-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.viewer-panel input[type="range"] {
+  width: 100%;
+  margin: 0;
+}
+
+.viewer-code {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-sunken);
+}
+
+.viewer-code pre {
+  margin: 0;
+  padding: 14px 44px 14px 14px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+.viewer-code .icon-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.viewer-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.viewer-nav .reset {
+  flex: 1;
+  margin: 0;
 }
 
 /* --------------------------------- footer --------------------------------- */
@@ -673,6 +772,21 @@ footer {
   .footer-inner {
     justify-content: center;
     text-align: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .viewer[open] {
+    grid-template: auto minmax(220px, 1fr) auto / 1fr;
+  }
+
+  .viewer-header .reset {
+    margin-left: auto;
+  }
+
+  .viewer-panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
   }
 }
 

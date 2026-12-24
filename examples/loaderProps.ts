@@ -46,11 +46,15 @@ export function sizeProps(name: string, scale: number): Record<string, number> {
 }
 
 /** The JSX a user would paste, omitting anything left at its default. */
-export function buildSnippet(name: string, { color, scale, speed }: SpinnerSettings): string {
+export function buildSnippet(
+  name: string,
+  { color, scale, speed }: SpinnerSettings,
+  sizes = sizeProps(name, scale)
+): string {
   const props = [`color="${color}"`];
   const defaultSizes = sizeProps(name, 1);
 
-  for (const [prop, value] of Object.entries(sizeProps(name, scale))) {
+  for (const [prop, value] of Object.entries(sizes)) {
     if (value !== defaultSizes[prop]) {
       props.push(`${prop}={${value}}`);
     }
