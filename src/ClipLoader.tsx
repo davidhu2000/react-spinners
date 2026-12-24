@@ -4,12 +4,11 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 
-const clip = createAnimation(
-  "ClipLoader",
-  "0% {transform: rotate(0deg) scale(1)} 50% {transform: rotate(180deg) scale(0.8)} 100% {transform: rotate(360deg) scale(1)}",
-  "clip"
+const clip = defineKeyframes(
+  "ClipLoader-clip",
+  "0% {transform: rotate(0deg) scale(1)} 50% {transform: rotate(180deg) scale(0.8)} 100% {transform: rotate(360deg) scale(1)}"
 );
 
 function ClipLoader({
@@ -31,7 +30,7 @@ function ClipLoader({
     borderLeftColor: color,
     borderRightColor: color,
     display: "inline-block",
-    animation: `${clip} ${0.75 / speedMultiplier}s 0s infinite linear`,
+    animation: `${clip.name} ${0.75 / speedMultiplier}s 0s infinite linear`,
     animationFillMode: "both",
     ...cssOverride,
   };
@@ -40,7 +39,12 @@ function ClipLoader({
     return null;
   }
 
-  return <span style={style} {...additionalprops} />;
+  return (
+    <span style={style} {...additionalprops}>
+      {additionalprops.children}
+      <Keyframes animations={[clip]} />
+    </span>
+  );
 }
 
 export default ClipLoader;
