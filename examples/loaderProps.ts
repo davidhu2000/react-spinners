@@ -38,5 +38,8 @@ export function buildSnippet(
     props.push(`speedMultiplier={${speed}}`);
   }
 
-  return `import { ${name} } from "react-spinners";\n\n<${name} ${props.join(" ")} />`;
+  const jsx =
+    props.length > 1 ? `<${name}\n  ${props.join("\n  ")}\n/>` : `<${name} ${props[0]} />`;
+
+  return `import { ${name} } from "react-spinners";\n\n${jsx}`;
 }
