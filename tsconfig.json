@@ -24,6 +24,7 @@
   "exclude": [
     "docs/*",
     "webpack.config.*",
+    "playwright.config.ts",
     "*.js",
     "tests",
     "examples",

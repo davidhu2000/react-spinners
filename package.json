@@ -43,12 +43,14 @@
     "clean": "rm -rf helpers/; rm -f *Loader.js; rm -f *Loader.d.ts; rm -f index.js index.d.ts loaders.js loaders.d.ts; rm -rf esm",
     "lint": "eslint",
     "test": "vitest run",
+    "test:browser": "playwright test",
     "remove:tag": "npm dist-tag rm react-spinners next",
     "publish:next": "npm publish --tag next && npm run clean",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o ./dist/storybook"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/addon-webpack5-compiler-swc": "^4.0.3",
     "@storybook/react": "^10.6.0",

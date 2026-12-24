@@ -20,3 +20,5 @@ umd
 stories/*.tsx
 storybook-static
 coverage
+playwright-report
+test-results

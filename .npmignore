@@ -23,6 +23,9 @@ coverage
 src
 tslint.json
 vitest.config.*
+playwright.config.*
+playwright-report
+test-results
 CODEOWNERS
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
