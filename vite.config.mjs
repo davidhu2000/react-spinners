@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
@@ -36,9 +36,35 @@ function staticLoaderCards() {
   };
 }
 
+/**
+ * Reads each loader's numeric props from its source, such as `size = 35,`, so
+ * the demo's controls cannot drift. `speedMultiplier` has its own control.
+ */
+function loaderDefaults() {
+  const src = new URL("./src/", import.meta.url);
+  const files = readdirSync(src).filter((file) => file.endsWith("Loader.tsx"));
+
+  return Object.fromEntries(
+    files.map((file) => {
+      const source = readFileSync(new URL(file, src), "utf8");
+      const props = [...source.matchAll(/^  (?!speedMultiplier)(\w+) = ([\d.]+),$/gm)];
+
+      if (props.length === 0) {
+        throw new Error(`loaderDefaults: no numeric props found in src/${file}`);
+      }
+
+      return [
+        file.replace(".tsx", ""),
+        Object.fromEntries(props.map(([, k, v]) => [k, Number(v)])),
+      ];
+    })
+  );
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), staticLoaderCards()],
+  define: { __LOADER_DEFAULTS__: loaderDefaults() },
   root: "examples",
   build: {
     outDir: "../dist",

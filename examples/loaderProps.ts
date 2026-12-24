@@ -1,33 +1,6 @@
-/**
- * Loaders take different size props (`size` vs `height`/`width`/...), so the
- * size control scales each loader's own defaults instead of passing one value.
- */
-const defaults: Record<string, Record<string, number>> = {
-  BarLoader: { height: 4, width: 100 },
-  BeatLoader: { size: 15, margin: 2 },
-  BounceLoader: { size: 60 },
-  CircleLoader: { size: 50 },
-  ClimbingBoxLoader: { size: 15 },
-  ClipLoader: { size: 35 },
-  ClockLoader: { size: 50 },
-  DotLoader: { size: 60 },
-  FadeLoader: { height: 15, width: 5, radius: 2, margin: 2 },
-  GridLoader: { size: 15, margin: 2 },
-  HashLoader: { size: 50 },
-  MoonLoader: { size: 60 },
-  PacmanLoader: { size: 25, margin: 2 },
-  PropagateLoader: { size: 15 },
-  PuffLoader: { size: 60 },
-  PulseLoader: { size: 15, margin: 2 },
-  RingLoader: { size: 60 },
-  RiseLoader: { size: 15, margin: 2 },
-  RotateLoader: { size: 15, margin: 2 },
-  ScaleLoader: { height: 35, width: 4, radius: 2, margin: 2 },
-  SkewLoader: { size: 20 },
-  SlidingSquaresLoader: { size: 80 },
-  SquareLoader: { size: 50 },
-  SyncLoader: { size: 15, margin: 2 },
-};
+/** Each loader's numeric props and their defaults, read from `src` by vite.config.mjs. */
+declare const __LOADER_DEFAULTS__: Record<string, Record<string, number>>;
+const defaults = __LOADER_DEFAULTS__;
 
 export interface SpinnerSettings {
   color: string;
@@ -40,7 +13,8 @@ export function sizeProps(name: string, scale: number): Record<string, number> {
   return Object.fromEntries(
     Object.entries(defaults[name] ?? {}).map(([prop, value]) => [
       prop,
-      Math.max(1, Math.round(value * scale)),
+      // A count, not a size.
+      prop === "barCount" ? value : Math.max(1, Math.round(value * scale)),
     ])
   );
 }
