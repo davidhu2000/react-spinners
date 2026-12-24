@@ -4,15 +4,15 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 
-const grid = createAnimation(
-  "GridLoader",
-  "0% {transform: scale(1)} 50% {transform: scale(0.5); opacity: 0.7} 100% {transform: scale(1); opacity: 1}",
-  "grid"
+const grid = defineKeyframes(
+  "GridLoader-grid",
+  "0% {transform: scale(1)} 50% {transform: scale(0.5); opacity: 0.7} 100% {transform: scale(1); opacity: 1}"
 );
 
-const random = (top: number): number => Math.random() * top;
+// Fixed so the server and the browser render the same timings.
+const offsets = [0.36, 0.07, 0.82, 0.51, 0.93, 0.18, 0.65, 0.26, 0.74];
 
 function GridLoader({
   loading = true,
@@ -36,7 +36,7 @@ function GridLoader({
     ...cssOverride,
   };
 
-  const style = (rand: number): CSSProperties => {
+  const style = (offset: number): CSSProperties => {
     return {
       display: "inline-block",
       backgroundColor: color,
@@ -45,7 +45,7 @@ function GridLoader({
       margin: cssValue(margin),
       borderRadius: "100%",
       animationFillMode: "both",
-      animation: `${grid} ${(rand / 100 + 0.6) / speedMultiplier}s ${rand / 100 - 0.2}s infinite ease`,
+      animation: `${grid.name} ${(offset + 0.6) / speedMultiplier}s ${offset - 0.2}s infinite ease`,
     };
   };
 
@@ -63,15 +63,10 @@ function GridLoader({
         }
       }}
     >
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
-      <span style={style(random(100))} />
+      {offsets.map((offset) => (
+        <span key={offset} style={style(offset)} />
+      ))}
+      <Keyframes animations={[grid]} />
     </span>
   );
 }
