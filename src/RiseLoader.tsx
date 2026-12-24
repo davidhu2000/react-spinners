@@ -4,7 +4,25 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
+
+const even = defineKeyframes(
+  "RiseLoader-even",
+  `0% {transform: scale(1.1)}
+  25% {transform: translateY(calc(-1 * var(--rise-distance)))}
+  50% {transform: scale(0.4)}
+  75% {transform: translateY(var(--rise-distance))}
+  100% {transform: translateY(0) scale(1.0)}`
+);
+
+const odd = defineKeyframes(
+  "RiseLoader-odd",
+  `0% {transform: scale(0.4)}
+  25% {transform: translateY(var(--rise-distance))}
+  50% {transform: scale(1.1)}
+  75% {transform: translateY(calc(-1 * var(--rise-distance)))}
+  100% {transform: translateY(0) scale(0.75)}`
+);
 
 function RiseLoader({
   loading = true,
@@ -20,37 +38,18 @@ function RiseLoader({
     ...cssOverride,
   };
 
-  const even = createAnimation(
-    "RiseLoader",
-    `0% {transform: scale(1.1)}
-    25% {transform: translateY(-${size}px)}
-    50% {transform: scale(0.4)}
-    75% {transform: translateY(${size}px)}
-    100% {transform: translateY(0) scale(1.0)}`,
-    "even"
-  );
-
-  const odd = createAnimation(
-    "RiseLoader",
-    `0% {transform: scale(0.4)}
-    25% {transform: translateY(${size}px)}
-    50% {transform: scale(1.1)}
-    75% {transform: translateY(${-size}px)}
-    100% {transform: translateY(0) scale(0.75)}`,
-    "odd"
-  );
-
   const style = (i: number): CSSProperties => {
     return {
+      "--rise-distance": cssValue(size),
       backgroundColor: color,
       width: cssValue(size),
       height: cssValue(size),
       margin: cssValue(margin),
       borderRadius: "100%",
       display: "inline-block",
-      animation: `${i % 2 === 0 ? even : odd} ${1 / speedMultiplier}s 0s infinite cubic-bezier(0.15, 0.46, 0.9, 0.6)`,
+      animation: `${(i % 2 === 0 ? even : odd).name} ${1 / speedMultiplier}s 0s infinite cubic-bezier(0.15, 0.46, 0.9, 0.6)`,
       animationFillMode: "both",
-    };
+    } as CSSProperties;
   };
 
   if (!loading) {
@@ -64,6 +63,7 @@ function RiseLoader({
       <span style={style(3)} />
       <span style={style(4)} />
       <span style={style(5)} />
+      <Keyframes animations={[even, odd]} />
     </span>
   );
 }
