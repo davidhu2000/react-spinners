@@ -25,8 +25,6 @@ This package is bootstraped using [react-npm-boilerplate](https://github.com/jul
 
 Use matching versions of React and React DOM (16.14, 17, 18, or 19). For React 16.0–16.13, use `react-spinners@0.18.0`.
 
-The published code targets ES2018. For Internet Explorer 11 and other older browsers, compile `react-spinners` in your own build or use `react-spinners@0.18.0`.
-
 With Yarn:
 
 ```bash
