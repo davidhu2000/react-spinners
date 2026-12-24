@@ -1,6 +1,7 @@
 /* ---------------------------------- theme --------------------------------- */
 
 :root {
+  color-scheme: dark;
   --accent: #36d7b7;
 
   --bg: #0a0c11;
@@ -19,6 +20,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg: #fbfbfd;
   --bg-elevated: #ffffff;
   --bg-sunken: #f1f2f6;
@@ -693,6 +695,26 @@ html:has(.viewer[open]) {
   font-family: var(--mono);
   font-size: 12.5px;
   white-space: pre-wrap;
+}
+
+.token-keyword {
+  color: light-dark(#8250df, #d2a8ff);
+}
+
+.token-component {
+  color: light-dark(#116329, #7ee787);
+}
+
+.token-prop {
+  color: light-dark(#0550ae, #79c0ff);
+}
+
+.token-string {
+  color: light-dark(#0a3069, #a5d6ff);
+}
+
+.token-number {
+  color: light-dark(#953800, #ffa657);
 }
 
 .viewer-code .icon-button {

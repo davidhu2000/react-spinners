@@ -15,6 +15,26 @@ interface LoaderViewerProps {
   onClose: () => void;
 }
 
+/** Colors a snippet from `buildSnippet`: strings, numbers, keywords, loader names and props. */
+function highlight(code: string) {
+  return code.split(/("[^"]*"|\b[\d.]+\b|\w+)/).map((token, index) => {
+    let type = "";
+    if (token.startsWith('"')) type = "string";
+    else if (/^\d/.test(token)) type = "number";
+    else if (/^(import|from)$/.test(token)) type = "keyword";
+    else if (/^[A-Z]/.test(token)) type = "component";
+    else if (/^\w/.test(token)) type = "prop";
+
+    return type ? (
+      <span key={index} className={`token-${type}`}>
+        {token}
+      </span>
+    ) : (
+      token
+    );
+  });
+}
+
 /** A full-screen view of one loader, with a control for each of its props. */
 function LoaderViewer({ name, Spinner, names, settings, onChange, onClose }: LoaderViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -95,7 +115,7 @@ function LoaderViewer({ name, Spinner, names, settings, onChange, onClose }: Loa
         </label>
 
         <div className="viewer-code">
-          <pre>{snippet}</pre>
+          <pre>{highlight(snippet)}</pre>
           <button
             type="button"
             className={`icon-button${copied ? " is-copied" : ""}`}
