@@ -4,15 +4,14 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 
-const square = createAnimation(
-  "SquareLoader",
+const square = defineKeyframes(
+  "SquareLoader-square",
   `25% {transform: rotateX(180deg) rotateY(0)}
   50% {transform: rotateX(180deg) rotateY(180deg)} 
   75% {transform: rotateX(0) rotateY(180deg)} 
-  100% {transform: rotateX(0) rotateY(0)}`,
-  "square"
+  100% {transform: rotateX(0) rotateY(0)}`
 );
 
 function SquareLoader({
@@ -28,7 +27,7 @@ function SquareLoader({
     width: cssValue(size),
     height: cssValue(size),
     display: "inline-block",
-    animation: `${square} ${3 / speedMultiplier}s 0s infinite cubic-bezier(0.09, 0.57, 0.49, 0.9)`,
+    animation: `${square.name} ${3 / speedMultiplier}s 0s infinite cubic-bezier(0.09, 0.57, 0.49, 0.9)`,
     animationFillMode: "both",
     ...cssOverride,
   };
@@ -37,7 +36,12 @@ function SquareLoader({
     return null;
   }
 
-  return <span style={style} {...additionalprops} />;
+  return (
+    <span style={style} {...additionalprops}>
+      {additionalprops.children}
+      <Keyframes animations={[square]} />
+    </span>
+  );
 }
 
 export default SquareLoader;

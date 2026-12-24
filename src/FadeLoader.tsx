@@ -4,9 +4,9 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 
-const fade = createAnimation("FadeLoader", "50% {opacity: 0.3} 100% {opacity: 1}", "fade");
+const fade = defineKeyframes("FadeLoader-fade", "50% {opacity: 0.3} 100% {opacity: 1}");
 
 function FadeLoader({
   loading = true,
@@ -44,7 +44,7 @@ function FadeLoader({
       borderRadius: cssValue(radius),
       transition: "2s",
       animationFillMode: "both",
-      animation: `${fade} ${1.2 / speedMultiplier}s ${i * 0.12}s infinite ease-in-out`,
+      animation: `${fade.name} ${1.2 / speedMultiplier}s ${i * 0.12}s infinite ease-in-out`,
     };
   };
 
@@ -109,6 +109,7 @@ function FadeLoader({
       <span style={f} />
       <span style={g} />
       <span style={h} />
+      <Keyframes animations={[fade]} />
     </span>
   );
 }
