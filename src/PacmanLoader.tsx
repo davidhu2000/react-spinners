@@ -4,26 +4,23 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
 const pacman = [
-  createAnimation(
-    "PacmanLoader",
-    "0% {transform: rotate(0deg)} 50% {transform: rotate(-44deg)}",
-    "pacman-1"
+  defineKeyframes(
+    "PacmanLoader-pacman-1",
+    "0% {transform: rotate(0deg)} 50% {transform: rotate(-44deg)}"
   ),
-  createAnimation(
-    "PacmanLoader",
-    "0% {transform: rotate(0deg)} 50% {transform: rotate(44deg)}",
-    "pacman-2"
+  defineKeyframes(
+    "PacmanLoader-pacman-2",
+    "0% {transform: rotate(0deg)} 50% {transform: rotate(44deg)}"
   ),
 ];
 
-const ball = createAnimation(
-  "PacmanLoader",
+const ball = defineKeyframes(
+  "PacmanLoader-ball",
   `75% {opacity: 0.7}
-    100% {transform: translate(var(--pacman-offset))}`,
-  "ball"
+    100% {transform: translate(var(--pacman-offset))}`
 );
 
 function PacmanLoader({

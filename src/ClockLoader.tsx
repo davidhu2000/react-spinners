@@ -4,9 +4,9 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
-const rotate = createAnimation("ClockLoader", "100% { transform: rotate(360deg) }", "rotate");
+const rotate = defineKeyframes("ClockLoader-rotate", "100% { transform: rotate(360deg) }");
 
 function ClockLoader({
   loading = true,

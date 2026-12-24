@@ -4,12 +4,11 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
-const scale = createAnimation(
-  "ScaleLoader",
-  "0% {transform: scaley(1.0)} 50% {transform: scaley(0.4)} 100% {transform: scaley(1.0)}",
-  "scale"
+const scale = defineKeyframes(
+  "ScaleLoader-scale",
+  "0% {transform: scaley(1.0)} 50% {transform: scaley(0.4)} 100% {transform: scaley(1.0)}"
 );
 
 function ScaleLoader({

@@ -4,15 +4,14 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
-const square = createAnimation(
-  "SquareLoader",
+const square = defineKeyframes(
+  "SquareLoader-square",
   `25% {transform: rotateX(180deg) rotateY(0)}
   50% {transform: rotateX(180deg) rotateY(180deg)} 
   75% {transform: rotateX(0) rotateY(180deg)} 
-  100% {transform: rotateX(0) rotateY(0)}`,
-  "square"
+  100% {transform: rotateX(0) rotateY(0)}`
 );
 
 function SquareLoader({

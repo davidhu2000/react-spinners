@@ -3,20 +3,18 @@
 import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 import { LoaderHeightWidthProps } from "./helpers/props";
 import { calculateRgba } from "./helpers/colors";
 
-const long = createAnimation(
-  "BarLoader",
-  `0% {left: -35%;right: 100%} 60% {left: 100%;right: -90%} 100% {left: 100%;right: -90%}`,
-  "long"
+const long = defineKeyframes(
+  "BarLoader-long",
+  `0% {left: -35%;right: 100%} 60% {left: 100%;right: -90%} 100% {left: 100%;right: -90%}`
 );
 
-const short = createAnimation(
-  "BarLoader",
-  `0% {left: -200%;right: 100%} 60% {left: 107%;right: -8%} 100% {left: 107%;right: -8%}`,
-  "short"
+const short = defineKeyframes(
+  "BarLoader-short",
+  `0% {left: -200%;right: 100%} 60% {left: 107%;right: -8%} 100% {left: 107%;right: -8%}`
 );
 
 function BarLoader({

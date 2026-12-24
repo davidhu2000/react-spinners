@@ -3,13 +3,12 @@
 import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 import { LoaderSizeMarginProps } from "./helpers/props";
 
-const beat = createAnimation(
-  "BeatLoader",
-  "50% {transform: scale(0.75);opacity: 0.2} 100% {transform: scale(1);opacity: 1}",
-  "beat"
+const beat = defineKeyframes(
+  "BeatLoader-beat",
+  "50% {transform: scale(0.75);opacity: 0.2} 100% {transform: scale(1);opacity: 1}"
 );
 
 function BeatLoader({

@@ -4,12 +4,11 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
-const circle = createAnimation(
-  "CircleLoader",
-  "0% {transform: rotate(0deg)} 50% {transform: rotate(180deg)} 100% {transform: rotate(360deg)}",
-  "circle"
+const circle = defineKeyframes(
+  "CircleLoader-circle",
+  "0% {transform: rotate(0deg)} 50% {transform: rotate(180deg)} 100% {transform: rotate(360deg)}"
 );
 
 function CircleLoader({

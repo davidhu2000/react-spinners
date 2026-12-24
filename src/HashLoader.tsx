@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { calculateRgba } from "./helpers/colors";
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
 const getAnimationId = (color: string, size: number | string): string => {
   const value = `${color}-${size}`;
@@ -45,22 +45,20 @@ function HashLoader({
 
   const animationId = getAnimationId(color, size);
 
-  const before = createAnimation(
-    "HashLoader",
+  const before = defineKeyframes(
+    `HashLoader-before-${animationId}`,
     `0% {width: ${thickness}px; box-shadow: ${lat}px ${-offset}px currentColor, ${-lat}px ${offset}px currentColor}
     35% {width: ${cssValue(size)}; box-shadow: 0 ${-offset}px currentColor, 0 ${offset}px currentColor}
     70% {width: ${thickness}px; box-shadow: ${-lat}px ${-offset}px currentColor, ${lat}px ${offset}px currentColor}
-    100% {box-shadow: ${lat}px ${-offset}px currentColor, ${-lat}px ${offset}px currentColor}`,
-    `before-${animationId}`
+    100% {box-shadow: ${lat}px ${-offset}px currentColor, ${-lat}px ${offset}px currentColor}`
   );
 
-  const after = createAnimation(
-    "HashLoader",
+  const after = defineKeyframes(
+    `HashLoader-after-${animationId}`,
     `0% {height: ${thickness}px; box-shadow: ${offset}px ${lat}px currentColor, ${-offset}px ${-lat}px currentColor}
     35% {height: ${cssValue(size)}; box-shadow: ${offset}px 0 currentColor, ${-offset}px 0 currentColor}
     70% {height: ${thickness}px; box-shadow: ${offset}px ${-lat}px currentColor, ${-offset}px ${lat}px currentColor}
-    100% {box-shadow: ${offset}px ${lat}px currentColor, ${-offset}px ${-lat}px currentColor}`,
-    `after-${animationId}`
+    100% {box-shadow: ${offset}px ${lat}px currentColor, ${-offset}px ${-lat}px currentColor}`
   );
 
   const style = (i: number): CSSProperties => {

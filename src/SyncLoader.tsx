@@ -3,15 +3,14 @@
 import type { CSSProperties } from "react";
 
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 import { cssValue } from "./helpers/unitConverter";
 
-const sync = createAnimation(
-  "SyncLoader",
+const sync = defineKeyframes(
+  "SyncLoader-sync",
   `33% {transform: translateY(10px)}
   66% {transform: translateY(-10px)}
-  100% {transform: translateY(0)}`,
-  "sync"
+  100% {transform: translateY(0)}`
 );
 
 function SyncLoader({

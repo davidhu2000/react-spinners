@@ -4,26 +4,24 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
-const even = createAnimation(
-  "RiseLoader",
+const even = defineKeyframes(
+  "RiseLoader-even",
   `0% {transform: scale(1.1)}
     25% {transform: translateY(calc(-1 * var(--rise-distance)))}
     50% {transform: scale(0.4)}
     75% {transform: translateY(var(--rise-distance))}
-    100% {transform: translateY(0) scale(1.0)}`,
-  "even"
+    100% {transform: translateY(0) scale(1.0)}`
 );
 
-const odd = createAnimation(
-  "RiseLoader",
+const odd = defineKeyframes(
+  "RiseLoader-odd",
   `0% {transform: scale(0.4)}
     25% {transform: translateY(var(--rise-distance))}
     50% {transform: scale(1.1)}
     75% {transform: translateY(calc(-1 * var(--rise-distance)))}
-    100% {transform: translateY(0) scale(0.75)}`,
-  "odd"
+    100% {transform: translateY(0) scale(0.75)}`
 );
 
 function RiseLoader({

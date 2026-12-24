@@ -4,11 +4,11 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
 const puff = [
-  createAnimation("PuffLoader", "0% {transform: scale(0)} 100% {transform: scale(1.0)}", "puff-1"),
-  createAnimation("PuffLoader", "0% {opacity: 1} 100% {opacity: 0}", "puff-2"),
+  defineKeyframes("PuffLoader-puff-1", "0% {transform: scale(0)} 100% {transform: scale(1.0)}"),
+  defineKeyframes("PuffLoader-puff-2", "0% {opacity: 1} 100% {opacity: 0}"),
 ];
 
 function PuffLoader({

@@ -4,14 +4,13 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
-const rotate = createAnimation("DotLoader", "100% {transform: rotate(360deg)}", "rotate");
+const rotate = defineKeyframes("DotLoader-rotate", "100% {transform: rotate(360deg)}");
 
-const bounce = createAnimation(
-  "DotLoader",
-  "0%, 100% {transform: scale(0)} 50% {transform: scale(1.0)}",
-  "bounce"
+const bounce = defineKeyframes(
+  "DotLoader-bounce",
+  "0%, 100% {transform: scale(0)} 50% {transform: scale(1.0)}"
 );
 
 function DotLoader({

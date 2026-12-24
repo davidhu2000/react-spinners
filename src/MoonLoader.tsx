@@ -4,9 +4,9 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
-const moon = createAnimation("MoonLoader", "100% {transform: rotate(360deg)}", "moon");
+const moon = defineKeyframes("MoonLoader-moon", "100% {transform: rotate(360deg)}");
 
 function MoonLoader({
   loading = true,

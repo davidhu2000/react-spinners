@@ -1,9 +1,9 @@
-export function createAnimation(loaderName: string, frames: string, suffix: string) {
-  const name = `react-spinners-${loaderName}-${suffix}`;
+export function defineKeyframes(id: string, frames: string) {
+  const name = `react-spinners-${id}`;
   return { name, css: `@keyframes ${name} { ${frames} }` };
 }
 
-type Animation = ReturnType<typeof createAnimation>;
+type Animation = ReturnType<typeof defineKeyframes>;
 
 export function Keyframes({ animations }: { animations: Animation[] }) {
   // React 19 uses href and precedence to share one <style> between identical spinners.

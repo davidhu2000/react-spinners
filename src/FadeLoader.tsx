@@ -4,9 +4,9 @@ import type { CSSProperties } from "react";
 
 import { cssValue, parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation, Keyframes } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/animation";
 
-const fade = createAnimation("FadeLoader", "50% {opacity: 0.3} 100% {opacity: 1}", "fade");
+const fade = defineKeyframes("FadeLoader-fade", "50% {opacity: 0.3} 100% {opacity: 1}");
 
 function FadeLoader({
   loading = true,
