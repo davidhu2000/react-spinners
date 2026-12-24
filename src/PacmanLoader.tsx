@@ -4,20 +4,24 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeMarginProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 
 const pacman = [
-  createAnimation(
-    "PacmanLoader",
-    "0% {transform: rotate(0deg)} 50% {transform: rotate(-44deg)}",
-    "pacman-1"
+  defineKeyframes(
+    "PacmanLoader-pacman-1",
+    "0% {transform: rotate(0deg)} 50% {transform: rotate(-44deg)}"
   ),
-  createAnimation(
-    "PacmanLoader",
-    "0% {transform: rotate(0deg)} 50% {transform: rotate(44deg)}",
-    "pacman-2"
+  defineKeyframes(
+    "PacmanLoader-pacman-2",
+    "0% {transform: rotate(0deg)} 50% {transform: rotate(44deg)}"
   ),
 ];
+
+const ball = defineKeyframes(
+  "PacmanLoader-ball",
+  `75% {opacity: 0.7}
+  100% {transform: translate(var(--pacman-ball-x), var(--pacman-ball-y))}`
+);
 
 function PacmanLoader({
   loading = true,
@@ -39,17 +43,12 @@ function PacmanLoader({
     ...cssOverride,
   };
 
-  const ball = createAnimation(
-    "PacmanLoader",
-    `75% {opacity: 0.7}
-    100% {transform: translate(${`${-4 * value}${unit}`}, ${`${-value / 4}${unit}`})}`,
-    "ball"
-  );
-
   const ballDuration = 1 / speedMultiplier;
   const ballStyle = (index: number): CSSProperties => {
     const delay = (-index * ballDuration) / 4;
     return {
+      "--pacman-ball-x": `${-4 * value}${unit}`,
+      "--pacman-ball-y": `${-value / 4}${unit}`,
       width: `${value / 3}${unit}`,
       height: `${value / 3}${unit}`,
       backgroundColor: color,
@@ -59,9 +58,9 @@ function PacmanLoader({
       position: "absolute",
       top: `${value}${unit}`,
       left: `${value * 4}${unit}`,
-      animation: `${ball} ${ballDuration}s ${delay}s infinite linear`,
+      animation: `${ball.name} ${ballDuration}s ${delay}s infinite linear`,
       animationFillMode: "both",
-    };
+    } as CSSProperties;
   };
 
   const s1 = `${cssValue(size)} solid transparent`;
@@ -78,7 +77,7 @@ function PacmanLoader({
       borderBottom: i === 0 ? s2 : s1,
       borderRadius: cssValue(size),
       position: "absolute",
-      animation: `${pacman[i]} ${0.8 / speedMultiplier}s infinite ease-in-out`,
+      animation: `${pacman[i].name} ${0.8 / speedMultiplier}s infinite ease-in-out`,
       animationFillMode: "both",
     };
   };
@@ -98,6 +97,7 @@ function PacmanLoader({
       <span style={ballStyle(1)} />
       <span style={ballStyle(2)} />
       <span style={ballStyle(3)} />
+      <Keyframes animations={[...pacman, ball]} />
     </span>
   );
 }
