@@ -40,10 +40,10 @@ function ClipLoader({
   }
 
   return (
-    <>
-      <span style={style} {...additionalprops} />
+    <span style={style} {...additionalprops}>
+      {additionalprops.children}
       <Keyframes animations={[clip]} />
-    </>
+    </span>
   );
 }
 

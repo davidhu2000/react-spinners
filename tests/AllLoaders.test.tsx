@@ -19,6 +19,11 @@ describe.each(Object.entries(Loaders))("%s", (_, Loader) => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("renders a single element so layouts around it are unaffected", () => {
+    const { container } = render(<Loader />);
+    expect(container.children).toHaveLength(1);
+  });
+
   it("forwards HTML attributes and style overrides to the wrapper", () => {
     render(<Loader aria-label="Loading" cssOverride={{ overflow: "scroll" }} />);
     expect(screen.getByLabelText("Loading")).toHaveStyle({ overflow: "scroll" });
