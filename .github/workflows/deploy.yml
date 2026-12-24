@@ -24,6 +24,13 @@ jobs:
         uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+  tests-react-18:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-node
+      - run: yarn add --dev react@18 react-dom@18
+      - run: yarn run test --coverage.enabled=false
   lint:
     runs-on: ubuntu-latest
 
@@ -57,7 +64,7 @@ jobs:
 
   deploy-site:
     if: ${{ github.event_name != 'pull_request' }}
-    needs: [build-site, lint, tests]
+    needs: [build-site, lint, tests, tests-react-18]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

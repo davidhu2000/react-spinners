@@ -1,4 +1,5 @@
 import { cleanup, render } from "@testing-library/react";
+import { version } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { defineKeyframes, Keyframes } from "./keyframes";
@@ -29,7 +30,8 @@ describe("keyframes", () => {
     expect(countRules(spin.name)).toBe(1);
   });
 
-  it("shares one style between identical spinners", () => {
+  // Older versions render one style per spinner.
+  it.skipIf(parseInt(version) < 19)("shares one style between identical spinners", () => {
     const pulse = defineKeyframes("Test-pulse", "to {opacity: 0}");
     render(
       <>
