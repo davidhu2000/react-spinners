@@ -1,3 +1,4 @@
+export { default as ArcLoader } from "./ArcLoader";
 export { default as BarLoader } from "./BarLoader";
 export { default as BeatLoader } from "./BeatLoader";
 export { default as BounceLoader } from "./BounceLoader";
@@ -6,6 +7,8 @@ export { default as ClimbingBoxLoader } from "./ClimbingBoxLoader";
 export { default as ClipLoader } from "./ClipLoader";
 export { default as ClockLoader } from "./ClockLoader";
 export { default as DotLoader } from "./DotLoader";
+export { default as DotRingLoader } from "./DotRingLoader";
+export { default as DualRingLoader } from "./DualRingLoader";
 export { default as FadeLoader } from "./FadeLoader";
 export { default as GridLoader } from "./GridLoader";
 export { default as HashLoader } from "./HashLoader";
@@ -22,3 +25,4 @@ export { default as SkewLoader } from "./SkewLoader";
 export { default as SlidingSquaresLoader } from "./SlidingSquaresLoader";
 export { default as SquareLoader } from "./SquareLoader";
 export { default as SyncLoader } from "./SyncLoader";
+export { default as TailLoader } from "./TailLoader";

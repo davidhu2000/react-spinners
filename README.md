@@ -178,6 +178,7 @@ The table below has the default values for each loader.
 
 |            Loader | size | height | width | radius | margin |
 | ----------------: | :--: | :----: | :---: | :----: | :----: |
+|         ArcLoader | `50` |        |       |        |
 |         BarLoader |      |  `4`   | `100` |        |
 |        BeatLoader | `15` |        |       |        |  `2`   |
 |      BounceLoader | `60` |        |       |        |
@@ -186,6 +187,8 @@ The table below has the default values for each loader.
 |        ClipLoader | `35` |        |       |        |
 |       ClockLoader | `50` |        |       |        |
 |         DotLoader | `60` |        |       |        |  `2`   |
+|     DotRingLoader | `50` |        |       |        |
+|    DualRingLoader | `50` |        |       |        |
 |        FadeLoader |      |  `15`  |  `5`  |  `2`   |  `2`   |
 |        GridLoader | `15` |        |       |        |
 |        HashLoader | `50` |        |       |        |  `2`   |
@@ -200,3 +203,4 @@ The table below has the default values for each loader.
 |       ScaleLoader |      |  `35`  |  `4`  |  `2`   |  `2`   |
 | SlidingSquaresLoader | `80` |        |       |        |        |
 |        SyncLoader | `15` |        |       |        |  `2`   |
+|        TailLoader | `50` |        |       |        |

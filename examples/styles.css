@@ -532,9 +532,21 @@ input[type="range"]::-moz-range-thumb {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
   padding-top: 32px;
+}
+
+/* 1, 2 or 4 columns, so the last row is full when the loader count is a multiple of 4. */
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .card {
