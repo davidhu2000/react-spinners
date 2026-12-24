@@ -107,17 +107,6 @@ main {
   gap: 4px;
 }
 
-.topbar-links > a:first-child {
-  padding: 0 12px;
-  font-size: 14px;
-  color: var(--text-muted);
-  transition: color 0.15s ease;
-}
-
-.topbar-links > a:first-child:hover {
-  color: var(--text);
-}
-
 /* --------------------------------- buttons -------------------------------- */
 
 .icon-button {

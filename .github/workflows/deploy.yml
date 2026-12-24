@@ -56,16 +56,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
-        with:
-          ruby-version: "3.0"
       - uses: ./.github/actions/setup-node
       - name: Build demo site
         run: yarn run build:demo
-      - name: Create stories
-        run: ruby scripts/stories.rb
-      - name: Build storybook
-        run: yarn run build-storybook
 
       - name: Upload Pages Artifact
         if: ${{ github.event_name != 'pull_request' }}
