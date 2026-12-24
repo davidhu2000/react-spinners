@@ -5,7 +5,6 @@
 .DS_Store
 .idea
 .babelrc
-.eslintrc
 npm-debug.log
 lib
 
@@ -18,7 +17,6 @@ prettier.config.*
 template.html
 .github
 .circleci
-.eslintrc.*
 coverage
 src
 tslint.json
@@ -38,4 +36,3 @@ CHANGELOG.md
 tests/*
 scripts/*
 .vscode/*
-eslint.config.mjs
