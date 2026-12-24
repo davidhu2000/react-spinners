@@ -18,8 +18,6 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      storybook:
-        patterns: ["@storybook/*", "storybook", "storybook-dark-mode"]
       testing:
         patterns: ["@testing-library/*", "vitest", "@vitest/*", "jsdom"]
       vite:

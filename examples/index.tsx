@@ -18,7 +18,9 @@ const names = loaders.map(([name]) => name);
 
 /** The loader named in the URL, such as `#ClipLoader`. */
 function readSelected() {
-  return loaders.find(([name]) => name === location.hash.slice(1));
+  const selected = location.hash.slice(1).toLowerCase();
+
+  return loaders.find(([name]) => name.toLowerCase() === selected);
 }
 
 const DEFAULTS: ControlValues = { query: "", color: "#36d7b7", scale: 1, speed: 1 };
