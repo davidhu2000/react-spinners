@@ -3,6 +3,7 @@ import { version } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { defineKeyframes, Keyframes } from "./keyframes";
+import { SpinnersProvider } from "./SpinnersProvider";
 
 afterEach(cleanup);
 
@@ -48,6 +49,18 @@ describe("keyframes", () => {
     render(<Keyframes animations={[spin]} />, { container: shadowRoot });
     expect(shadowRoot.querySelector("style")?.textContent).toBe(spin.css);
     expect(countRules(spin.name)).toBe(0);
+  });
+
+  it("puts the nonce from SpinnersProvider on every style", () => {
+    const fade = defineKeyframes("Test-nonce", "from {opacity: 0}");
+    const { container } = render(
+      <SpinnersProvider nonce="abc">
+        <Keyframes animations={[fade]} />
+        <Keyframes animations={[fade]} />
+      </SpinnersProvider>
+    );
+    const styles = Array.from(container.querySelectorAll("style"));
+    expect(styles.map((style) => style.nonce)).toEqual(["abc", "abc"]);
   });
 
   it("includes the CSS in server-rendered HTML", () => {
