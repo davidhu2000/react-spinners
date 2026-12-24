@@ -123,6 +123,26 @@ class AwesomeComponent extends Component {
 
 </details>
 
+### Content Security Policy (CSP)
+
+You only need this if your site's Content Security Policy blocks inline styles. Wrap your app in `SpinnersProvider` and pass the nonce for the current response:
+
+```tsx
+import { ClipLoader, SpinnersProvider } from "react-spinners";
+
+function App({ nonce }: { nonce: string }) {
+  return (
+    <SpinnersProvider nonce={nonce}>
+      <ClipLoader />
+    </SpinnersProvider>
+  );
+}
+```
+
+- Use the same nonce in the CSP header, on the server and in the browser, and [generate a new one for every response](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP#nonces).
+- Import `SpinnersProvider` and the loaders from `react-spinners`, not from separate files such as `react-spinners/ClipLoader`.
+- A nonce does not cover inline `style` attributes, which server-rendered spinners need. Allow them with `style-src-attr 'unsafe-inline'`.
+
 ## Available Loaders, PropTypes, and Default Values
 
 Common default props for all loaders:
