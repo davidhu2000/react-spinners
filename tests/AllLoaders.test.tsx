@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { afterEach, describe, expect, it } from "vitest";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import * as Loaders from "../src/loaders";
 
@@ -27,6 +28,18 @@ describe.each(Object.entries(Loaders))("%s", (_, Loader) => {
   it("forwards HTML attributes and style overrides to the wrapper", () => {
     render(<Loader aria-label="Loading" cssOverride={{ overflow: "scroll" }} />);
     expect(screen.getByLabelText("Loading")).toHaveStyle({ overflow: "scroll" });
+  });
+
+  it("hydrates server-rendered HTML without warnings", () => {
+    const consoleError = vi.spyOn(console, "error");
+    const container = document.createElement("div");
+    document.body.append(container);
+    // Hide the browser so the loader renders as it would on a server.
+    vi.stubGlobal("window", undefined);
+    container.innerHTML = renderToString(<Loader />);
+    vi.unstubAllGlobals();
+    render(<Loader />, { container, hydrate: true });
+    expect(consoleError).not.toHaveBeenCalled();
   });
 
   it("references registered keyframes", () => {
