@@ -40,6 +40,14 @@ describe("keyframes", () => {
     expect(countRules(pulse.name)).toBe(1);
   });
 
+  it("keeps the CSS inside a shadow root", () => {
+    const spin = defineKeyframes("Test-shadow", "to {transform: rotate(360deg)}");
+    const shadowRoot = document.createElement("div").attachShadow({ mode: "open" });
+    render(<Keyframes animations={[spin]} />, { container: shadowRoot });
+    expect(shadowRoot.querySelector("style")?.textContent).toBe(spin.css);
+    expect(countRules(spin.name)).toBe(0);
+  });
+
   it("includes the CSS in server-rendered HTML", () => {
     const fade = defineKeyframes("Test-server", "from {opacity: 0}");
     expect(renderToString(<Keyframes animations={[fade]} />)).toContain(fade.css);
