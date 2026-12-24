@@ -53,13 +53,15 @@ jobs:
         env:
           PACKAGE_NAME: ${{ steps.package.outputs.name }}
           PACKAGE_VERSION: ${{ steps.package.outputs.version }}
+          NPM_TAG: ${{ contains(steps.package.outputs.version, '-') && 'next' || 'latest' }}
         run: |
           if [[ "$(npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" version 2>/dev/null || true)" != "$PACKAGE_VERSION" ]]; then
-            npm publish --ignore-scripts
+            npm publish --ignore-scripts --tag "$NPM_TAG"
           fi
       - name: Create GitHub release
         if: steps.package.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.package.outputs.tag }}
-        run: gh release view "$TAG" || gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          PRERELEASE: ${{ contains(steps.package.outputs.version, '-') }}
+        run: gh release view "$TAG" || gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes --prerelease="$PRERELEASE"
