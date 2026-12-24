@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import * as Loaders from "../src/loaders";
 
@@ -40,8 +40,6 @@ describe.each(Object.entries(Loaders))("%s", (_, Loader) => {
   });
 
   it("halves animation durations at double speed", () => {
-    // GridLoader randomizes each dot's duration on every render.
-    vi.spyOn(Math, "random").mockReturnValue(0.5);
     const { container, rerender } = render(<Loader />);
     const durations = () =>
       animatedStyles(container).map((style) => parseFloat(style.animationDuration));
