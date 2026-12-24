@@ -21,7 +21,11 @@ function ColorPicker({ color, onChange }: ColorPickerProps) {
       }
     }
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        // Keep the loader viewer open.
+        event.preventDefault();
+        setOpen(false);
+      }
     }
 
     document.addEventListener("mousedown", handlePointerDown);
