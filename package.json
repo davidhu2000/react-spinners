@@ -78,7 +78,7 @@
     "react-ga4": "^3.0.1",
     "storybook": "^10.6.0",
     "storybook-dark-mode": "^5.0.0",
-    "typescript": "^5.8.3",
+    "typescript": "^6.0.3",
     "vite": "^8.0.0",
     "vitest": "^5.1.2"
   },
