@@ -5,18 +5,23 @@ import type { CSSProperties } from "react";
 import { calculateRgba } from "./helpers/colors";
 import { parseLengthAndUnit, cssValue } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 
-const getAnimationId = (color: string, size: number | string): string => {
-  const value = `${color}-${size}`;
-  let hash = 0;
+const before = defineKeyframes(
+  "HashLoader-before",
+  `0% {width: var(--hash-thickness); box-shadow: var(--hash-lat) calc(-1 * var(--hash-offset)) currentColor, calc(-1 * var(--hash-lat)) var(--hash-offset) currentColor}
+  35% {width: var(--hash-size); box-shadow: 0 calc(-1 * var(--hash-offset)) currentColor, 0 var(--hash-offset) currentColor}
+  70% {width: var(--hash-thickness); box-shadow: calc(-1 * var(--hash-lat)) calc(-1 * var(--hash-offset)) currentColor, var(--hash-lat) var(--hash-offset) currentColor}
+  100% {box-shadow: var(--hash-lat) calc(-1 * var(--hash-offset)) currentColor, calc(-1 * var(--hash-lat)) var(--hash-offset) currentColor}`
+);
 
-  for (let i = 0; i < value.length; i += 1) {
-    hash = (hash * 31 + value.charCodeAt(i)) | 0;
-  }
-
-  return Math.abs(hash).toString(36);
-};
+const after = defineKeyframes(
+  "HashLoader-after",
+  `0% {height: var(--hash-thickness); box-shadow: var(--hash-offset) var(--hash-lat) currentColor, calc(-1 * var(--hash-offset)) calc(-1 * var(--hash-lat)) currentColor}
+  35% {height: var(--hash-size); box-shadow: var(--hash-offset) 0 currentColor, calc(-1 * var(--hash-offset)) 0 currentColor}
+  70% {height: var(--hash-thickness); box-shadow: var(--hash-offset) calc(-1 * var(--hash-lat)) currentColor, calc(-1 * var(--hash-offset)) var(--hash-lat) currentColor}
+  100% {box-shadow: var(--hash-offset) var(--hash-lat) currentColor, calc(-1 * var(--hash-offset)) calc(-1 * var(--hash-lat)) currentColor}`
+);
 
 function HashLoader({
   loading = true,
@@ -43,29 +48,13 @@ function HashLoader({
 
   const offset = lat - thickness;
 
-  const colorValue = calculateRgba(color, 0.75);
-  const animationId = getAnimationId(color, size);
-
-  const before = createAnimation(
-    "HashLoader",
-    `0% {width: ${thickness}px; box-shadow: ${lat}px ${-offset}px ${colorValue}, ${-lat}px ${offset}px ${colorValue}}
-    35% {width: ${cssValue(size)}; box-shadow: 0 ${-offset}px ${colorValue}, 0 ${offset}px ${colorValue}}
-    70% {width: ${thickness}px; box-shadow: ${-lat}px ${-offset}px ${colorValue}, ${lat}px ${offset}px ${colorValue}}
-    100% {box-shadow: ${lat}px ${-offset}px ${colorValue}, ${-lat}px ${offset}px ${colorValue}}`,
-    `before-${animationId}`
-  );
-
-  const after = createAnimation(
-    "HashLoader",
-    `0% {height: ${thickness}px; box-shadow: ${offset}px ${lat}px ${color}, ${-offset}px ${-lat}px ${color}}
-    35% {height: ${cssValue(size)}; box-shadow: ${offset}px 0 ${color}, ${-offset}px 0 ${color}}
-    70% {height: ${thickness}px; box-shadow: ${offset}px ${-lat}px ${color}, ${-offset}px ${lat}px ${color}}
-    100% {box-shadow: ${offset}px ${lat}px ${color}, ${-offset}px ${-lat}px ${color}}`,
-    `after-${animationId}`
-  );
-
   const style = (i: number): CSSProperties => {
     return {
+      "--hash-size": cssValue(size),
+      "--hash-thickness": `${thickness}px`,
+      "--hash-lat": `${lat}px`,
+      "--hash-offset": `${offset}px`,
+      color: i === 1 ? calculateRgba(color, 0.75) : color,
       position: "absolute",
       top: "50%",
       left: "50%",
@@ -75,8 +64,8 @@ function HashLoader({
       borderRadius: `${value / 10}${unit}`,
       transform: "translate(-50%, -50%)",
       animationFillMode: "none",
-      animation: `${i === 1 ? before : after} ${2 / speedMultiplier}s infinite`,
-    };
+      animation: `${(i === 1 ? before : after).name} ${2 / speedMultiplier}s infinite`,
+    } as CSSProperties;
   };
 
   if (!loading) {
@@ -87,6 +76,7 @@ function HashLoader({
     <span style={wrapper} {...additionalprops}>
       <span style={style(1)} />
       <span style={style(2)} />
+      <Keyframes animations={[before, after]} />
     </span>
   );
 }
