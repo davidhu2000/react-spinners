@@ -192,6 +192,7 @@ The table below has the default values for each loader.
 |        FadeLoader |      |  `15`  |  `5`  |  `2`   |  `2`   |
 |        GridLoader | `15` |        |       |        |
 |        HashLoader | `50` |        |       |        |  `2`   |
+|    InfinityLoader | `80` |        |       |        |
 |        MoonLoader | `60` |        |       |        |  `2`   |
 |      PacmanLoader | `25` |        |       |        |  `2`   |
 |   PropagateLoader | `15` |        |       |        |
@@ -203,4 +204,3 @@ The table below has the default values for each loader.
 |       ScaleLoader |      |  `35`  |  `4`  |  `2`   |  `2`   |
 | SlidingSquaresLoader | `80` |        |       |        |        |
 |        SyncLoader | `15` |        |       |        |  `2`   |
-|        TailLoader | `50` |        |       |        |
