@@ -3,20 +3,18 @@
 import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 import { LoaderHeightWidthProps } from "./helpers/props";
 import { calculateRgba } from "./helpers/colors";
 
-const long = createAnimation(
-  "BarLoader",
-  `0% {left: -35%;right: 100%} 60% {left: 100%;right: -90%} 100% {left: 100%;right: -90%}`,
-  "long"
+const long = defineKeyframes(
+  "BarLoader-long",
+  `0% {left: -35%;right: 100%} 60% {left: 100%;right: -90%} 100% {left: 100%;right: -90%}`
 );
 
-const short = createAnimation(
-  "BarLoader",
-  `0% {left: -200%;right: 100%} 60% {left: 107%;right: -8%} 100% {left: 107%;right: -8%}`,
-  "short"
+const short = defineKeyframes(
+  "BarLoader-short",
+  `0% {left: -200%;right: 100%} 60% {left: 107%;right: -8%} 100% {left: 107%;right: -8%}`
 );
 
 function BarLoader({
@@ -50,7 +48,7 @@ function BarLoader({
       borderRadius: 2,
       willChange: "left, right",
       animationFillMode: "forwards",
-      animation: `${i === 1 ? long : short} ${2.1 / speedMultiplier}s ${i === 2 ? `${1.15 / speedMultiplier}s` : ""} ${
+      animation: `${(i === 1 ? long : short).name} ${2.1 / speedMultiplier}s ${i === 2 ? `${1.15 / speedMultiplier}s` : ""} ${
         i === 1 ? "cubic-bezier(0.65, 0.815, 0.735, 0.395)" : "cubic-bezier(0.165, 0.84, 0.44, 1)"
       } infinite`,
     };
@@ -64,6 +62,7 @@ function BarLoader({
     <span style={wrapper} {...additionalprops}>
       <span style={style(1)} />
       <span style={style(2)} />
+      <Keyframes animations={[long, short]} />
     </span>
   );
 }

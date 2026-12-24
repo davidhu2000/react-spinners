@@ -65,7 +65,7 @@ it("applies size, margin and color to the dots", () => {
 
 it("renders the requested number of bars with custom dimensions", () => {
   render(<Loaders.ScaleLoader aria-label="Bars" barCount={3} width={6} height={20} radius={1} />);
-  const bars = screen.getByLabelText("Bars").children;
+  const bars = screen.getByLabelText("Bars").querySelectorAll("span");
   expect(bars).toHaveLength(3);
   expect(bars[0]).toHaveStyle({ width: "6px", height: "20px", borderRadius: "1px" });
 });

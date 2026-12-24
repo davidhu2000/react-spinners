@@ -4,12 +4,11 @@ import type { CSSProperties } from "react";
 
 import { cssValue } from "./helpers/unitConverter";
 import { LoaderHeightWidthRadiusProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 
-const scale = createAnimation(
-  "ScaleLoader",
-  "0% {transform: scaley(1.0)} 50% {transform: scaley(0.4)} 100% {transform: scaley(1.0)}",
-  "scale"
+const scale = defineKeyframes(
+  "ScaleLoader-scale",
+  "0% {transform: scaley(1.0)} 50% {transform: scaley(0.4)} 100% {transform: scaley(1.0)}"
 );
 
 function ScaleLoader({
@@ -37,7 +36,7 @@ function ScaleLoader({
       margin: cssValue(margin),
       borderRadius: cssValue(radius),
       display: "inline-block",
-      animation: `${scale} ${1 / speedMultiplier}s ${i * 0.1}s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
+      animation: `${scale.name} ${1 / speedMultiplier}s ${i * 0.1}s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08)`,
       animationFillMode: "both",
     };
   };
@@ -51,6 +50,7 @@ function ScaleLoader({
       {[...Array(barCount)].map((_, i) => (
         <span key={i} style={style(i + 1)} />
       ))}
+      <Keyframes animations={[scale]} />
     </span>
   );
 }

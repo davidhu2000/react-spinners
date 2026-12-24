@@ -4,57 +4,51 @@ import type { CSSProperties } from "react";
 
 import { parseLengthAndUnit } from "./helpers/unitConverter";
 import { LoaderSizeProps } from "./helpers/props";
-import { createAnimation } from "./helpers/animation";
+import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 
 // 1.5 4.5 7.5
 const distance = [1, 3, 5];
 
 const propagate = [
-  createAnimation(
-    "PropagateLoader",
+  defineKeyframes(
+    "PropagateLoader-propogate-0",
     `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
     50% {transform: translateX(-${distance[1]}rem) scale(0.6)}
     75% {transform: translateX(-${distance[2]}rem) scale(0.5)}
-    95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-0"
+    95% {transform: translateX(0rem) scale(1)}`
   ),
-  createAnimation(
-    "PropagateLoader",
+  defineKeyframes(
+    "PropagateLoader-propogate-1",
     `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
     50% {transform: translateX(-${distance[1]}rem) scale(0.6)}
     75% {transform: translateX(-${distance[1]}rem) scale(0.6)}
-    95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-1"
+    95% {transform: translateX(0rem) scale(1)}`
   ),
-  createAnimation(
-    "PropagateLoader",
+  defineKeyframes(
+    "PropagateLoader-propogate-2",
     `25% {transform: translateX(-${distance[0]}rem) scale(0.75)}
     75% {transform: translateX(-${distance[0]}rem) scale(0.75)}
-    95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-2"
+    95% {transform: translateX(0rem) scale(1)}`
   ),
-  createAnimation(
-    "PropagateLoader",
+  defineKeyframes(
+    "PropagateLoader-propogate-3",
     `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
     75% {transform: translateX(${distance[0]}rem) scale(0.75)}
-    95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-3"
+    95% {transform: translateX(0rem) scale(1)}`
   ),
-  createAnimation(
-    "PropagateLoader",
+  defineKeyframes(
+    "PropagateLoader-propogate-4",
     `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
     50% {transform: translateX(${distance[1]}rem) scale(0.6)}
     75% {transform: translateX(${distance[1]}rem) scale(0.6)}
-    95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-4"
+    95% {transform: translateX(0rem) scale(1)}`
   ),
-  createAnimation(
-    "PropagateLoader",
+  defineKeyframes(
+    "PropagateLoader-propogate-5",
     `25% {transform: translateX(${distance[0]}rem) scale(0.75)}
     50% {transform: translateX(${distance[1]}rem) scale(0.6)}
     75% {transform: translateX(${distance[2]}rem) scale(0.5)}
-    95% {transform: translateX(0rem) scale(1)}`,
-    "propogate-5"
+    95% {transform: translateX(0rem) scale(1)}`
   ),
 ];
 
@@ -82,7 +76,7 @@ function PropagateLoader({
       height: `${value}${unit}`,
       background: color,
       borderRadius: "50%",
-      animation: `${propagate[i]} ${1.5 / speedMultiplier}s infinite`,
+      animation: `${propagate[i].name} ${1.5 / speedMultiplier}s infinite`,
       animationFillMode: "forwards",
     };
   };
@@ -99,6 +93,7 @@ function PropagateLoader({
       <span style={style(3)} />
       <span style={style(4)} />
       <span style={style(5)} />
+      <Keyframes animations={propagate} />
     </span>
   );
 }
