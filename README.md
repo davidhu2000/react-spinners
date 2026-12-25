@@ -181,14 +181,18 @@ The table below has the default values for each loader.
 |         BarLoader |      |  `4`   | `100` |        |
 |        BeatLoader | `15` |        |       |        |  `2`   |
 |      BounceLoader | `60` |        |       |        |
+| BouncingBallLoader | `60` |        |       |        |
 |      CircleLoader | `50` |        |       |        |
 | ClimbingBoxLoader | `15` |        |       |        |
 |        ClipLoader | `35` |        |       |        |
 |       ClockLoader | `50` |        |       |        |
+|      CradleLoader | `100` |        |       |        |
 |         DotLoader | `60` |        |       |        |  `2`   |
 |        FadeLoader |      |  `15`  |  `5`  |  `2`   |  `2`   |
 |        GridLoader | `15` |        |       |        |
 |        HashLoader | `50` |        |       |        |  `2`   |
+|   HeartbeatLoader | `100` |        |       |        |
+|   HourglassLoader | `60` |        |       |        |
 |        MoonLoader | `60` |        |       |        |  `2`   |
 |      PacmanLoader | `25` |        |       |        |  `2`   |
 |   PropagateLoader | `15` |        |       |        |
