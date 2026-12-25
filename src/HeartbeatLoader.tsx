@@ -6,18 +6,19 @@ import { defineKeyframes, Keyframes } from "./helpers/keyframes";
 import { LoaderSizeProps } from "./helpers/props";
 import { cssValue } from "./helpers/unitConverter";
 
-// A figure eight that crosses itself in the middle.
-const loop =
-  "M50 25C62 8 72 5 78 5A20 20 0 0 1 78 45C72 45 62 42 50 25C38 8 28 5 22 5A20 20 0 0 0 22 45C28 45 38 42 50 25Z";
+const pulse = "M2 29H28L36 15L48 49L60 7L68 29H98";
 
-const travel = defineKeyframes("InfinityLoader-travel", "100% { stroke-dashoffset: -100 }");
+const travel = defineKeyframes(
+  "HeartbeatLoader-travel",
+  "0% { stroke-dashoffset: 30 } 100% { stroke-dashoffset: -102 }"
+);
 
-function InfinityLoader({
+function HeartbeatLoader({
   loading = true,
   color = "#000000",
   speedMultiplier = 1,
   cssOverride = {},
-  size = 80,
+  size = 100,
   ...additionalprops
 }: LoaderSizeProps) {
   if (!loading) {
@@ -32,26 +33,27 @@ function InfinityLoader({
   };
 
   const line: CSSProperties = {
-    animation: `${travel.name} ${1.6 / speedMultiplier}s linear infinite`,
+    animation: `${travel.name} ${1.5 / speedMultiplier}s linear infinite`,
   };
 
   return (
     <span style={wrapper} {...additionalprops}>
       <svg
-        viewBox="-2 -1 104 52"
+        viewBox="-2 2 104 52"
         style={{ display: "block", width: "100%", height: "100%" }}
         fill="none"
         stroke={color}
-        strokeWidth="6"
+        strokeWidth="5"
         strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden="true"
       >
-        <path d={loop} opacity="0.2" />
-        <path d={loop} pathLength="100" strokeDasharray="30 70" style={line} />
+        <path d={pulse} opacity="0.2" />
+        <path d={pulse} pathLength="100" strokeDasharray="28 172" style={line} />
       </svg>
       <Keyframes animations={[travel]} />
     </span>
   );
 }
 
-export default InfinityLoader;
+export default HeartbeatLoader;
