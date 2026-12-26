@@ -174,7 +174,7 @@ The input to these props can be _number_ or _string_.
   - If unit is valid, return the original value
   - If unit is invalid, output warning console log and default to `px`.
 
-The table below has the default values for each loader.
+The table below has the default values for each loader. `FadeLoader` scales its other defaults with `size`.
 
 |            Loader | size | height | width | radius | margin |
 | ----------------: | :--: | :----: | :---: | :----: | :----: |
@@ -188,7 +188,7 @@ The table below has the default values for each loader.
 |       ClockLoader | `50` |        |       |        |
 |      CradleLoader | `100` |        |       |        |
 |         DotLoader | `60` |        |       |        |  `2`   |
-|        FadeLoader |      |  `15`  |  `5`  |  `2`   |  `2`   |
+|        FadeLoader | `60` |  `15`  |  `5`  |  `2`   |  `2`   |
 |        GridLoader | `15` |        |       |        |
 |        HashLoader | `50` |        |       |        |  `2`   |
 |   HeartbeatLoader | `100` |        |       |        |
