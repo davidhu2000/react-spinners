@@ -1,21 +1,23 @@
-import * as Loaders from "esm/index";
+import * as Spinners from "react-spinners";
+
+const { SpinnersProvider: _, ...loaders } = Spinners;
 
 export default function Home() {
   return (
     <div
       style={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        height: "100vh",
-        gap: 12,
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+        gap: 40,
+        padding: 40,
       }}
     >
-      <h1>Test App</h1>
-      <Loaders.BarLoader />
-      <Loaders.BeatLoader />
-      <Loaders.BounceLoader />
+      {Object.entries(loaders).map(([name, Loader]) => (
+        <div key={name}>
+          <p>{name}</p>
+          <Loader />
+        </div>
+      ))}
     </div>
   );
 }
