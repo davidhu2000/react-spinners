@@ -1437,12 +1437,12 @@ __metadata:
   linkType: hard
 
 "react-colorful@npm:^5.6.1":
-  version: 5.8.1
-  resolution: "react-colorful@npm:5.8.1"
+  version: 5.9.0
+  resolution: "react-colorful@npm:5.9.0"
   peerDependencies:
     react: ">=16.8.0"
     react-dom: ">=16.8.0"
-  checksum: 10/4b896fc53c052c2a6bfde4cbc0cc59e6fe907782f0d7f08fc7336b37aa4daf4b3a32cbca53b39031829a07f98417a4ea7eee68a2e2dd67f42918b90acd1d611e
+  checksum: 10/03a8fde10fc16e4a9b57ccbb73382b10e974511ae8afb384580c54fdc963f9e31872abc4a869779b41b0ad8402591ed4265177cd2515f4ba304b59498acba6f9
   languageName: node
   linkType: hard
 
